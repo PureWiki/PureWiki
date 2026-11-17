@@ -297,6 +297,11 @@ function changeUserPassword(string $username, string $currentPassword, string $n
 
     if (session_status() === PHP_SESSION_ACTIVE) {
         session_regenerate_id(true);
+
+        // Keep current session. Kill all other sessions of the user on next check
+        if (($_SESSION['pw_user'] ?? '') === $username) {
+            $_SESSION['pw_pass_fp'] = getPasswordFingerprint($users[$username]['password_hash']);
+        }
     }
 
     return true;
@@ -501,6 +506,11 @@ function resumeAuth(): bool {
     return true;
 }
 
+/** Returns a fingerprint of the password hash, so sessions end after password change. */
+function getPasswordFingerprint(string $passwordHash): string {
+    return hash('sha256', $passwordHash);
+}
+
 /** Validates the session user against the users.json to check if user still exist and if role has changed. */
 function validateSessionUser(): bool {
     $checkInterval = 60; // Interval in seconds before next check for changes in users.json file
@@ -522,6 +532,13 @@ function validateSessionUser(): bool {
 
     // Check if role changed since user logged in
     if (($users[$username]['role']) !== $_SESSION['pw_role']) {
+        logoutUser();
+        return false;
+    }
+
+    // Check if password changed since user logged in
+    $fingerprint = getPasswordFingerprint($users[$username]['password_hash'] ?? '');
+    if (!hash_equals($fingerprint, (string)($_SESSION['pw_pass_fp'] ?? ''))) {
         logoutUser();
         return false;
     }
@@ -680,6 +697,7 @@ function finishLogin(string $username, array $users, string $ip): void {
     $_SESSION['pw_user']       = $username;
     $_SESSION['pw_role']       = $users[$username]['role'] ?? 'reader';
     $_SESSION['pw_login_time'] = time();
+    $_SESSION['pw_pass_fp']    = getPasswordFingerprint($users[$username]['password_hash'] ?? '');
     if (!empty($users[$username]['language'])) {
         $_SESSION['pw_lang'] = $users[$username]['language'];
     }
