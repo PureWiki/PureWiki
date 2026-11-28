@@ -139,17 +139,10 @@ if ($action === 'save_draft') {
                 $response['success'] = true;
                 $response['message'] = 'Draft deleted successfully.';
 
-                // Cleanup empty new page to avoid empty folders
-                if (!file_exists($targetDir . '/page.json')) {
-                    $hasSubdirs = false;
-                    foreach (scandir($targetDir) as $item) {
-                        if ($item === '.' || $item === '..') continue;
-                        if (is_dir($targetDir . DIRECTORY_SEPARATOR . $item)) {
-                            $hasSubdirs = true;
-                            break;
-                        }
-                    }
-                    if (!$hasSubdirs) {
+                // Cleanup empty new page folder, but leave other drafts, translations and media
+                if ($targetDir !== $pagesDir) {
+                    $remaining = array_diff(scandir($targetDir), ['.', '..', 'page.lock.json']);
+                    if (empty($remaining)) {
                         deleteDirectory($targetDir);
                         invalidateTreeCache();
                         if (function_exists('rebuildNavLinksCache')) rebuildNavLinksCache();
