@@ -66,16 +66,11 @@ if ($action === 'save_draft') {
             }
         }
         
+        // Broken file -> throw, otherwise settings get lost
         if (file_exists($draftPath)) {
-            $existingData = readJson($draftPath, null);
-            if (is_array($existingData)) {
-                $pageData = array_merge($pageData, $existingData);
-            }
+            $pageData = array_merge($pageData, readJsonFileIfExists($draftPath));
         } elseif (file_exists($publishPath)) {
-            $existingData = readJson($publishPath, null);
-            if (is_array($existingData)) {
-                $pageData = array_merge($pageData, $existingData);
-            }
+            $pageData = array_merge($pageData, readJsonFileIfExists($publishPath));
         } elseif ($isVirtual) {
             // Fallback to system data for virtual pages base data
             $systemPath = getPageDir() . '/' . $safePath . '/page.json';

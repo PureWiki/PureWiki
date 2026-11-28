@@ -141,7 +141,12 @@ if ($action === 'drag_drop_page') {
         foreach (['page.json', 'page.draft.json'] as $jsonFile) {
             $jPath = $sib['path'] . '/' . $jsonFile;
             if (file_exists($jPath)) {
-                $data = readJson($jPath, []);
+                // Broken file -> keep old order
+                try {
+                    $data = readJsonFileIfExists($jPath);
+                } catch (PureWikiException $e) {
+                    continue;
+                }
                 if (!isset($data['Order']) || (int)$data['Order'] !== $newOrder) {
                     $data['Order'] = $newOrder;
                     writeJsonFile($jPath, $data);
@@ -245,7 +250,12 @@ if ($action === 'drag_drop_page') {
             foreach (['page.json', 'page.draft.json'] as $jsonFile) {
                 $jsonPath = $sib['path'] . '/' . $jsonFile;
                 if (file_exists($jsonPath)) {
-                    $data = readJson($jsonPath, []);
+                    // Broken file -> keep old order
+                    try {
+                        $data = readJsonFileIfExists($jsonPath);
+                    } catch (PureWikiException $e) {
+                        continue;
+                    }
                     $data['Order'] = (int)$sib['order'];
                     writeJsonFile($jsonPath, $data);
                 }

@@ -51,14 +51,15 @@ if ($targetDir) {
 
     // Apply to published file if exists
     if ($hasPublish || !$hasDraft) {
-        $base = readJson($publishPath, []);
+        // Broken file -> throw, otherwise only settings are left
+        $base = readJsonFileIfExists($publishPath);
         $base = applyPageSettings($base, $_POST);
         $publishSaved  = writeJsonFile($publishPath, $base);
     }
 
     // Apply to draft file if exists
     if ($hasDraft) {
-        $draftContent = readJson($draftPath, $base ?? []);
+        $draftContent = readJsonFileIfExists($draftPath, $base);
         $draftContent = applyPageSettings($draftContent, $_POST);
         $draftSaved = writeJsonFile($draftPath, $draftContent);
     }

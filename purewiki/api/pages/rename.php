@@ -56,19 +56,17 @@ if ($sourceDir && isPathInDir($sourceDir, $pagesDir) && is_dir($sourceDir)) {
     }
 
     if (rename($sourceDir, $targetDir)) {
-        // Sync titles in json
-        $jsonPath = $targetDir . '/page.json';
-        if (file_exists($jsonPath)) {
-            $data = readJson($jsonPath, []);
+        // Sync titles in json, broken file -> keep old title
+        foreach (['page.json', 'page.draft.json'] as $jsonFile) {
+            $jsonPath = $targetDir . '/' . $jsonFile;
+            if (!file_exists($jsonPath)) continue;
+            try {
+                $data = readJsonFileIfExists($jsonPath);
+            } catch (PureWikiException $e) {
+                continue;
+            }
             $data['pagetitle'] = $newName;
             writeJsonFile($jsonPath, $data);
-        }
-
-        $draftPath = $targetDir . '/page.draft.json';
-        if (file_exists($draftPath)) {
-            $data = readJson($draftPath, []);
-            $data['pagetitle'] = $newName;
-            writeJsonFile($draftPath, $data);
         }
 
         invalidateTreeCache();

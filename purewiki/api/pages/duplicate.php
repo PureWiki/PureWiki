@@ -59,7 +59,12 @@ if ($sourceDir && isPathInDir($sourceDir, $pagesDir) && is_dir($sourceDir)) {
             foreach (['page.json', 'page.draft.json'] as $jsonFile) {
                 $jsonPath = $targetDir . '/' . $jsonFile;
                 if (file_exists($jsonPath)) {
-                    $data = readJson($jsonPath, []);
+                    // Broken file -> stay as copied
+                    try {
+                        $data = readJsonFileIfExists($jsonPath);
+                    } catch (PureWikiException $e) {
+                        continue;
+                    }
                     $data['pagetitle'] = $title;
                     $data['DateCreated'] = $now;
                     $data['DateModified'] = $now;
