@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed other sessions of a user staying logged in after a password change.
 - Fixed JSON files being read half written while they are saved, which could log out users or show empty pages.
 - Fixed deleting a draft of an unpublished page also deleting its translations and media.
+- Fixed a broken `users.json` or `config.json` being replaced when a user or setting was saved, which deleted all other users or settings.
+- Fixed errors on page requests showing a PHP error with server paths or a blank page. A simple error page is shown instead.
 
 ## [0.3.3] - 2026-11-06
 

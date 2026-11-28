@@ -42,6 +42,34 @@ require_once __DIR__ . '/purewiki/core/config.php';
 require_once __DIR__ . '/purewiki/core/debug.php';
 require_once __DIR__ . '/purewiki/core/extension_loader.php';
 
+// Show simple error page for uncaught exceptions
+set_exception_handler(function (Throwable $exception) {
+    pw_debug('Unhandled exception', [
+        'message' => $exception->getMessage(),
+        'file'    => $exception->getFile(),
+        'line'    => $exception->getLine(),
+        'trace'   => $exception->getTraceAsString(),
+    ], 'ERROR', 'index');
+
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: text/html; charset=utf-8');
+    }
+
+    $message = $exception instanceof PureWikiException ? $exception->getMessage() : 'An unexpected error occurred.';
+
+    echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+        . '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
+        . '<title>Error</title><style>'
+        . 'body{max-width:36rem;margin:4rem auto;padding:0 1rem;font-family:system-ui,sans-serif;line-height:1.5;color-scheme:light dark}'
+        . 'h1{font-size:1.25rem}.pw-error-hint{color:GrayText}'
+        . '</style></head><body><h1>Something went wrong</h1>'
+        . '<p>' . htmlspecialchars($message) . '</p>'
+        . '<p class="pw-error-hint">Please try again later. If the problem persists, contact the administrator of this site.</p>'
+        . '</body></html>';
+    exit;
+});
+
 ExtensionLoader::boot();
 
 // Setup Redirect Logic

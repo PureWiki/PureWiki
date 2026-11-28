@@ -124,11 +124,13 @@ function saveGlobalConfig(array $data): bool {
         }
     }
 
-    // Merge with current config to prevent dropping other keys
-    $current = getGlobalConfig();
-    $merged = array_merge($current, $data);
+    $configFile = $configDir . '/config.json';
+    $stored = readJsonFileIfExists($configFile);
 
-    $result = writeJsonFile($configDir . '/config.json', $merged);
+    // Merge with current config to prevent dropping other keys
+    $merged = array_merge(getGlobalConfig(), $stored, $data);
+
+    $result = writeJsonFile($configFile, $merged);
 
     // Update the static cache in case any new dynamic keys were added
     getGlobalConfig(true);
@@ -150,17 +152,17 @@ function isSetupCompleted(): bool {
         return $status = false;
     }
 
-    $config = getGlobalConfig();
-    $setupFlag = !empty($config['setup_completed']) && $config['setup_completed'] === true;
+    try {
+        $config = readJsonFileIfExists($configPath);
+        $users = readJsonFileIfExists($usersPath);
+    } catch (PureWikiException $e) {
+        // Both files exist but one is broken -> show error
+        return $status = true;
+    }
+    $setupFlag = ($config['setup_completed'] ?? false) === true;
 
     // Sanity check: even if setup is flagged complete, an empty user file means nobody can log in
-    $hasUsers = false;
-    try {
-        $users = readJsonFile($usersPath);
-        $hasUsers = is_array($users) && !empty($users);
-    } catch (PureWikiException $e) {
-        // If users.json is non-existent or invalid, it's not a complete setup
-    }
+    $hasUsers = !empty($users);
 
     return $status = ($setupFlag && $hasUsers);
 }

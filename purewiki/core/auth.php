@@ -179,13 +179,8 @@ function clearLoginRateLimit(string $username, ?string $ip = null): void {
 
 /** Reads all users from users.json (array indexed by username). */
 function readUsers(): array {
-    try {
-        $data = readJsonFile(getUsersFilePath());
-        return is_array($data) ? $data : [];
-    } catch (PureWikiException $e) {
-        // Missing config is expected on first run; fallback to an empty state instead of hard crashing.
-        return [];
-    }
+    // Missing file gives empty list but broken file throws error
+    return readJsonFileIfExists(getUsersFilePath());
 }
 
 /** Writes the users array to users.json (creates directory if needed). */
@@ -405,7 +400,11 @@ function changeUserDisplayName(string $username, string $displayName): bool|stri
 /** Returns public display name of user or empty string if none is set. */
 function getUserDisplayName(string $username): string {
     if ($username === '') return '';
-    return (string) (readUsers()[$username]['display_name'] ?? '');
+    try {
+        return (string) (readUsers()[$username]['display_name'] ?? '');
+    } catch (PureWikiException $e) {
+        return '';
+    }
 }
 
 /** Generates a 1-2 character uppercase initials badge string for a username. */

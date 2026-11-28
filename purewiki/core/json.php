@@ -49,6 +49,23 @@ function readJson($filePath, $default = []) {
 }
 
 /**
+ * Reads a JSON file and returns the default only if the file does not exist. Throws if it is broken.
+ * @param string $filePath
+ * @param array $default
+ * @return array
+ */
+function readJsonFileIfExists($filePath, array $default = []): array {
+    if (!file_exists($filePath)) {
+        return $default;
+    }
+    $data = readJsonFile($filePath);
+    if (!is_array($data)) {
+        throw new PureWikiException("Unexpected content in file: " . basename($filePath));
+    }
+    return $data;
+}
+
+/**
  * Writes an associative array to a JSON file.
  * @param string $filePath Path to the JSON file.
  * @param array $data The data to write.
