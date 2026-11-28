@@ -56,9 +56,22 @@ function readJson($filePath, $default = []) {
  */
 function writeJsonFile($filePath, $data) {
     $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
-    if (file_put_contents($filePath, $json) === false) {
+    if ($json === false) {
+        throw new PureWikiException("Failed to encode JSON for file: " . basename($filePath));
+    }
+
+    // Write to temp file and rename it, so readers never get a half written file
+    $tmpFile = dirname($filePath) . '/.' . basename($filePath) . '.' . bin2hex(random_bytes(4)) . '.tmp';
+    if (file_put_contents($tmpFile, $json) === false) {
         throw new PureWikiException("Failed to write to file: " . basename($filePath));
     }
-    @chmod($filePath, 0644);
+    @chmod($tmpFile, 0644);
+
+    if (!@rename($tmpFile, $filePath)) {
+        @unlink($tmpFile);
+        if (file_put_contents($filePath, $json) === false) {
+            throw new PureWikiException("Failed to write to file: " . basename($filePath));
+        }
+    }
     return true;
 }

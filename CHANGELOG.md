@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed users being logged out after about 24 minutes without activity on many hosts. Sessions are now stored in `cache/sessions`.
 - Fixed a security issue where the page language could be used to write files outside of the pages folder.
 - Fixed other sessions of a user staying logged in after a password change.
+- Fixed JSON files being read half written while they are saved, which could log out users or show empty pages.
 
 ## [0.3.3] - 2026-11-06
 
