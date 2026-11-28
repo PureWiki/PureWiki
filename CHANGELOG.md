@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- The setup can no longer be run again while `users.json` cannot be read. Before, this could replace all users with a new admin.
+
 ### Changed
 
 - Updated PHPMailer from 7.1.1 to 7.2.0

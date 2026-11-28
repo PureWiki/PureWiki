@@ -15,8 +15,8 @@ defined('PUREWIKI') || die('Direct access denied.');
 require_once __DIR__ . '/../../core/fs.php';
 
 if ($action === 'setup_wiki') {
-    // Security: Only allow if setup is NOT completed
-    if (isSetupCompleted()) {
+    // Security: Only allow if setup is NOT completed and users.json does not exist
+    if (isSetupCompleted() || file_exists(getUsersFilePath())) {
         $response['message'] = 'Setup has already been completed.';
         return;
     }
