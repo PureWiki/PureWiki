@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - The setup can no longer be run again while `users.json` cannot be read. Before, this could replace all users with a new admin.
+- Deleted pages in the trash, snippets and virtual pages can no longer be opened by their URL. Logged in users can still preview snippets and virtual pages.
 
 ### Changed
 

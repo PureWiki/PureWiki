@@ -181,7 +181,14 @@ if (str_starts_with($path, '/dashboard/login')) {
     require_once __DIR__ . '/purewiki/core/cache.php';
     $resultPage = getRequestedResultPage();
 
-    if ($cacheEnabled && !isLoggedIn()) {
+    // Block system folders like _trash. Logged in users can only preview snippets and virtual pages
+    $systemPath = sanitizePath($path);
+    $isSystemPath = (bool) preg_match('#(^|/)_#', $systemPath);
+    if ($isSystemPath && preg_match('#^/_(virtual|snippets)/#', $systemPath) && isset($_GET['preview']) && $_GET['preview'] == '1' && isLoggedIn()) {
+        $isSystemPath = false;
+    }
+
+    if ($cacheEnabled && !$isSystemPath && !isLoggedIn()) {
         $cacheLang = defined('CURRENT_LANG') ? CURRENT_LANG : '';
         $cacheKey  = $cacheLang ? $cacheLang . ':' . $path : $path;
         $cacheFile = getPageCacheFile($cacheKey, $resultPage);
@@ -234,6 +241,11 @@ if (str_starts_with($path, '/dashboard/login')) {
             }
         }
         $pageJsonPath = rtrim($pagesDir, '/') . '/' . (empty($safePath) ? '' : ltrim($safePath, '/') . '/') . $filename;
+    }
+
+    // System folders show 404 page
+    if ($isSystemPath) {
+        $pageJsonPath = '';
     }
     
     // Search page. Real page is prioritized.
