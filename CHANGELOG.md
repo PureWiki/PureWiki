@@ -15,12 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The updater now only downloads newer official PureWiki releases.
 - Fixed some unsafe links not being removed in texts and container blocks.
 - Fixed colors and sizes of container and icon blocks being able to add other CSS rules.
+- Fixed the back button of the media page being able to run code from a prepared link.
 
 ### Fixed
 
 - Fixed hidden blocks in `Global Settings > Editor` still being shown to editors.
 - Fixed auto save sometimes not working after opening the editor.
 - Fixed errors while auto saving a draft not being shown.
+- Fixed the back button of the media page showing a 404 page if PureWiki is installed in a subfolder.
 
 ## [0.3.4] - 2026-11-28
 

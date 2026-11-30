@@ -33,10 +33,12 @@ require_once __DIR__ . '/layout_head.php';
         </div>
         <div class="pw-header-right">
             <?php
-            $backUrl = $_GET['from'] ?? '/dashboard';
-            if (!str_starts_with($backUrl, '/')) $backUrl = '/dashboard';
+            // Only allow dashboard pages, the URL already contains the base path
+            $dashboardUrl = BASE_PATH . '/dashboard';
+            $backUrl = $_GET['from'] ?? '';
+            if (!is_string($backUrl) || !str_starts_with($backUrl, $dashboardUrl)) $backUrl = $dashboardUrl;
             ?>
-            <button class="pw-btn" onclick="window.location.href=window.PW_BASE_PATH + '<?php echo htmlspecialchars($backUrl, ENT_QUOTES); ?>'"><iconify-icon icon="mdi:arrow-left"></iconify-icon> <?php echo __('common.back'); ?></button>
+            <button class="pw-btn" onclick="window.location.href=<?php echo htmlspecialchars(json_encode($backUrl), ENT_QUOTES); ?>"><iconify-icon icon="mdi:arrow-left"></iconify-icon> <?php echo __('common.back'); ?></button>
         </div>
     </header>
 
