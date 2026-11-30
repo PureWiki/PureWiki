@@ -182,6 +182,12 @@ function parseVideoUrl(string $url): ?array {
     return null;
 }
 
+/** Returns icon name if valid, otherwise empty string */
+function sanitizeIconName(string $icon): string {
+    $icon = trim($icon);
+    return preg_match('/^[a-zA-Z0-9_\-:]+$/D', $icon) ? $icon : '';
+}
+
 /**
  * Sanitizes inline HTML from Editor.js block text.
  * Decodes all HTML entities, escapes everything, then restores only the known Editor.js tags.
@@ -539,7 +545,7 @@ function parseBlocksToHtml(array $blocks, string $contextPath = '/', ?array $mai
                 $header   = sanitizeInlineHtml($data['header'] ?? '');
                 $text     = prefixInternalLinks(sanitizeInlineHtml($data['text'] ?? $data['message'] ?? ''));
                 $showIcon = $data['showIcon'] ?? true;
-                $iconName = htmlspecialchars($data['icon'] ?? '', ENT_QUOTES);
+                $iconName = sanitizeIconName($data['icon'] ?? '');
 
                 $defaultIcons = ['info' => 'mdi:information-outline', 'warning' => 'mdi:alert-outline', 'important' => 'mdi:alert-circle-outline'];
                 $resolvedIcon = $iconName ?: ($defaultIcons[$style] ?? 'mdi:information-outline');
@@ -741,7 +747,7 @@ function parseBlocksToHtml(array $blocks, string $contextPath = '/', ?array $mai
 
             case 'icon':
                 AssetManager::requireIconify();
-                $iconName = htmlspecialchars($data['icon'] ?? '', ENT_QUOTES);
+                $iconName = sanitizeIconName($data['icon'] ?? '');
                 if ($iconName !== '') {
                     $size    = trim($data['size'] ?? '');
                     $color   = trim($data['color'] ?? '');
