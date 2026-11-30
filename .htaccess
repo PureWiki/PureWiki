@@ -119,7 +119,7 @@ DirectoryIndex index.php
     Header set X-Frame-Options "SAMEORIGIN"
 
     # Block scripts in SVG files that are opened directly
-    <FilesMatch "\.svg$">
+    <FilesMatch "(?i)\.svg$">
         Header set Content-Security-Policy "script-src 'none'"
     </FilesMatch>
 </IfModule>

@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed some unsafe links not being removed in texts and container blocks.
 - Fixed colors and sizes of container and icon blocks being able to add other CSS rules.
 - Fixed the back button of the media page being able to run code from a prepared link.
+- Fixed scripts not being blocked on Apache in SVG files with an uppercase extension like `.SVG`.
 
 ### Fixed
 
