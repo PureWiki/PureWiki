@@ -346,8 +346,8 @@ class InlineIconTool {
                 ${existing ? '<button type="button" class="pw-btn pw-btn-danger pw-inline-icon-btn-remove" title="Remove icon"><iconify-icon icon="mdi:trash-can-outline"></iconify-icon></button>' : ''}
             </div>
             <div class="pw-inline-icon-popover-row">
-                <input type="text" class="pw-editor-ctrl pw-inline-icon-id" placeholder="mdi:emoticon" value="${currentIcon}" spellcheck="false" />
-                <input type="text" class="pw-editor-ctrl pw-inline-icon-size" placeholder="Size" value="${currentSize}" title="Size (e.g. 1.2em)" style="width: 60px;" />
+                <input type="text" class="pw-editor-ctrl pw-inline-icon-id" placeholder="mdi:emoticon" value="${escapeHtml(currentIcon)}" spellcheck="false" />
+                <input type="text" class="pw-editor-ctrl pw-inline-icon-size" placeholder="Size" value="${escapeHtml(currentSize)}" title="Size (e.g. 1.2em)" style="width: 60px;" />
                 <div style="display:flex;align-items:center;">
                     <input type="color" class="pw-editor-ctrl pw-inline-icon-color" title="Color" value="${currentColor && currentColor.startsWith('#') && currentColor.length === 7 ? currentColor : '#58a6ff'}" />
                     <button type="button" class="pw-btn pw-inline-icon-color-reset" title="Reset color (inherit)" style="${currentColor ? '' : 'display:none;'}"><iconify-icon icon="mdi:close"></iconify-icon></button>

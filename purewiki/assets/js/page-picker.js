@@ -144,10 +144,13 @@ class PagePicker {
 
     highlight(text) {
         const query = this.input.value.trim();
-        if (!query) return text;
+        if (!query) return escapeHtml(text);
         const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const regex = new RegExp(`(${escaped})`, 'gi');
-        return text.replace(regex, '<mark>$1</mark>');
+
+        return text.split(regex)
+            .map((part, i) => i % 2 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part))
+            .join('');
     }
 
     handleKeydown(e) {

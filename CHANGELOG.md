@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed saved blocks being able to output unfiltered HTML without using a raw HTML block.
 - Raw HTML blocks can now only be added or changed by admins. Editors can be allowed in `Global Settings > Editor`. Existing raw HTML blocks are kept.
+- Fixed icon names in icon and callout blocks being able to contain code.
+- Fixed unfiltered HTML from pages, page titles and CSS classes being shown in the dashboard.
 
 ### Fixed
 

@@ -144,7 +144,7 @@ class TableOfContentsTool {
 
             item.innerHTML = `
                 <span class="pw-toc-preview-level">H${h.level}</span>
-                <span class="pw-toc-preview-text">${h.text}</span>
+                <span class="pw-toc-preview-text">${escapeHtml(h.text)}</span>
             `;
             this.previewContainer.appendChild(item);
         });

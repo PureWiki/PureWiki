@@ -160,6 +160,7 @@ endif; ?>
     <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/page-picker.js"></script>
     <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/core.js"></script>
     <script>window.PW_DEBUG = <?php echo !empty(getGlobalConfig()['dev_debug_output']) ? 'true' : 'false'; ?>;</script>
+    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/editor-sanitize.js"></script>
     <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/editor.js"></script>
     <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/imageDialog.js"></script>
     <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/notify.js"></script>

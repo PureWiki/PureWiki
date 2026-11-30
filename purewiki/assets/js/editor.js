@@ -128,6 +128,12 @@ async function openEditor(pagePath) {
 
     const result = await apiSafe('get_page', { path: pagePath, lang: currentLang }, { silent: true });
     if (result && result.data) {
+        // Sanitize both versions, otherwise the page counts as changed
+        result.data.blocks = sanitizeBlocks(result.data.blocks);
+        if (result.published_data) {
+            result.published_data.blocks = sanitizeBlocks(result.published_data.blocks);
+        }
+
         currentPageData = result.data;
         updateEditorButtons(result.is_draft);
 

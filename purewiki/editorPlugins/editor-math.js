@@ -61,7 +61,7 @@ class MathTool {
             });
             preview.innerHTML = html;
         } catch (e) {
-            preview.innerHTML = `<span style="color:#c00;font-family:monospace;font-size:0.85rem;">⚠ KaTeX Error: ${e.message}</span>`;
+            preview.innerHTML = `<span style="color:#c00;font-family:monospace;font-size:0.85rem;">⚠ KaTeX Error: ${escapeHtml(e.message)}</span>`;
         }
     }
 

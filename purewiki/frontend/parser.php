@@ -196,6 +196,7 @@ function sanitizeInlineHtml(string $text): string {
     $decoded = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $html    = htmlspecialchars($decoded, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
+    // NOTE: Also add new tags in editor-sanitize.js
     // Restore all static, attribute-free tokens in one pass
     $search  = [];
     $replace = [];

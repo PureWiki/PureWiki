@@ -25,7 +25,7 @@ class CssClassTune {
     render() {
         return {
             icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6l6 6zm5.2 0l4.6-4.6l-4.6-4.6L16 6l6 6l-6 6z"/></svg>',
-            label: this.data.cssClass ? 'CSS: ' + this.data.cssClass : 'CSS Class',
+            label: this.data.cssClass ? escapeHtml('CSS: ' + this.data.cssClass) : 'CSS Class',
             onActivate: async () => {
                 const result = await openDialog({
                     title: typeof __ === 'function' ? __('plugins.css_class') : 'CSS Class',
