@@ -124,26 +124,22 @@ function compareSemVer(string $v1, string $v2): int {
     return 0;
 }
 
-if ($action === 'check_for_updates') {
-    $currentVersion = PUREWIKI_VERSION;
-    
-    $config = getGlobalConfig();
-    $allowPrerelease = !empty($config['allow_prerelease_updates']);
-    
-    $apiUrl = $allowPrerelease 
+/** Returns the latest PureWiki release from GitHub or an error message. */
+function getLatestRelease(): array|string {
+    if (!function_exists('curl_init')) {
+        return 'PHP CURL extension is required for update checks.';
+    }
+
+    $allowPrerelease = !empty(getGlobalConfig()['allow_prerelease_updates']);
+    $apiUrl = $allowPrerelease
         ? "https://api.github.com/repos/purewiki/purewiki/releases"
         : "https://api.github.com/repos/purewiki/purewiki/releases/latest";
-
-    if (!function_exists('curl_init')) {
-        $response['message'] = 'PHP CURL extension is required for update checks.';
-        return;
-    }
 
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $apiUrl);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
-    curl_setopt($ch, CURLOPT_USERAGENT, 'PureWiki-Updater/' . $currentVersion);
+    curl_setopt($ch, CURLOPT_USERAGENT, 'PureWiki-Updater/' . PUREWIKI_VERSION);
     curl_setopt($ch, CURLOPT_TIMEOUT, 10);
 
     applyCurlSslOptions($ch);
@@ -152,52 +148,59 @@ if ($action === 'check_for_updates') {
     $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $curlError = curl_error($ch);
 
-    if ($httpCode === 200 && $jsonResponse) {
-        $releases = json_decode($jsonResponse, true);
-        $targetRelease = null;
-
-        if ($allowPrerelease && is_array($releases)) {
-            $highestVer = '0.0.0';
-            foreach ($releases as $rel) {
-                if (!empty($rel['draft'])) continue;
-                $ver = ltrim($rel['tag_name'], 'v');
-                if (compareSemVer($ver, $highestVer) > 0) {
-                    $highestVer = $ver;
-                    $targetRelease = $rel;
-                }
-            }
-        } else {
-            $targetRelease = $releases;
-        }
-
-        if ($targetRelease && isset($targetRelease['tag_name'])) {
-            $latestVersion = ltrim($targetRelease['tag_name'], 'v');
-            $updateAvailable = compareSemVer($latestVersion, $currentVersion) > 0;
-
-            require_once realpath(__DIR__ . '/../../extern/parsedown/Parsedown.php');
-            require_once realpath(__DIR__ . '/../../extern/parsedownExtra/ParsedownExtra.php');
-            $parsedown = new ParsedownExtra();
-            $releaseNotes = $parsedown->text($targetRelease['body'] ?? '');
-
-            $response['success'] = true;
-            $response['data'] = [
-                'current_version' => $currentVersion,
-                'latest_version' => $latestVersion,
-                'update_available' => $updateAvailable,
-                'is_prerelease' => !empty($targetRelease['prerelease']),
-                'release_name' => $targetRelease['name'] ?? $targetRelease['tag_name'],
-                'release_notes' => $releaseNotes,
-                'published_at' => $targetRelease['published_at'] ?? '',
-                'zip_url' => getReleaseZipUrl($targetRelease),
-                'html_url' => $targetRelease['html_url'] ?? ''
-            ];
-        } else {
-            $response['message'] = 'Could not parse GitHub release information.';
-        }
-    } else {
-        $response['message'] = 'Failed to fetch latest release from GitHub. HTTP: ' . $httpCode
+    if ($httpCode !== 200 || !$jsonResponse) {
+        return 'Failed to fetch latest release from GitHub. HTTP: ' . $httpCode
             . ($curlError ? ' | cURL error: ' . $curlError : '');
     }
+
+    $releases = json_decode($jsonResponse, true);
+    $targetRelease = null;
+
+    if ($allowPrerelease && is_array($releases)) {
+        $highestVer = '0.0.0';
+        foreach ($releases as $rel) {
+            if (!empty($rel['draft'])) continue;
+            $ver = ltrim($rel['tag_name'], 'v');
+            if (compareSemVer($ver, $highestVer) > 0) {
+                $highestVer = $ver;
+                $targetRelease = $rel;
+            }
+        }
+    } else {
+        $targetRelease = $releases;
+    }
+
+    return isset($targetRelease['tag_name']) ? $targetRelease : 'Could not parse GitHub release information.';
+}
+
+/** Checks if a release is newer than the installed version. */
+function isNewerRelease(array $release): bool {
+    return compareSemVer(ltrim($release['tag_name'], 'v'), PUREWIKI_VERSION) > 0;
+}
+
+if ($action === 'check_for_updates') {
+    $release = getLatestRelease();
+    if (is_string($release)) {
+        $response['message'] = $release;
+        return;
+    }
+
+    require_once realpath(__DIR__ . '/../../extern/parsedown/Parsedown.php');
+    require_once realpath(__DIR__ . '/../../extern/parsedownExtra/ParsedownExtra.php');
+    $parsedown = new ParsedownExtra();
+    $releaseNotes = $parsedown->text($release['body'] ?? '');
+
+    $response['success'] = true;
+    $response['data'] = [
+        'current_version' => PUREWIKI_VERSION,
+        'latest_version' => ltrim($release['tag_name'], 'v'),
+        'update_available' => isNewerRelease($release),
+        'is_prerelease' => !empty($release['prerelease']),
+        'release_name' => $release['name'] ?? $release['tag_name'],
+        'release_notes' => $releaseNotes,
+        'published_at' => $release['published_at'] ?? '',
+        'html_url' => $release['html_url'] ?? ''
+    ];
 }
 
 if ($action === 'get_update_requirements') {
@@ -233,20 +236,20 @@ if ($action === 'get_update_requirements') {
 }
 
 if ($action === 'download_update') {
-    $zipUrl = $_POST['zip_url'] ?? '';
-
-    $parsedUrl = parse_url($zipUrl);
-    if ($parsedUrl === false) {
-        $response['message'] = 'Invalid download source.';
+    // Don't use a URL from the request, otherwise any package could be installed
+    $release = getLatestRelease();
+    if (is_string($release)) {
+        $response['message'] = $release;
+        return;
+    }
+    if (!isNewerRelease($release)) {
+        $response['message'] = 'No update available.';
         return;
     }
 
-    $host = $parsedUrl['host'] ?? '';
-    $scheme = $parsedUrl['scheme'] ?? '';
-    $allowedHosts = ['github.com', 'api.github.com', 'codeload.github.com'];
-
-    if ($scheme !== 'https' || !in_array($host, $allowedHosts)) {
-        $response['message'] = 'Invalid download source.';
+    $zipUrl = getReleaseZipUrl($release);
+    if ($zipUrl === '') {
+        $response['message'] = 'The release has no update package.';
         return;
     }
 
@@ -259,8 +262,8 @@ if ($action === 'download_update') {
         $response['message'] = 'Failed to download update package. ' . $error;
         return;
     }
-    
-    $isReleaseAsset = str_contains($parsedUrl['path'] ?? '', '/releases/download/');
+
+    $isReleaseAsset = str_contains($zipUrl, '/releases/download/');
     $expected = $isReleaseAsset ? getReleaseChecksum($zipUrl, $targetFile . '.sha256') : null;
 
     // A wrong checksum --> do not install

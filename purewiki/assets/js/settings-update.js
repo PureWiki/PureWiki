@@ -129,7 +129,7 @@ async function runUpdate(release) {
 
         // Download Update
         setProgress(60, __('settings.downloading_package'), __('settings.downloading_package_desc'));
-        const dlRes = await apiSafe('download_update', { zip_url: release.zip_url });
+        const dlRes = await apiSafe('download_update');
         if (!dlRes) throw new Error(__('settings.failed_download_update'));
 
         if (!dlRes.data.checksum_verified) {
