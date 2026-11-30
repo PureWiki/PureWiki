@@ -14,6 +14,7 @@
 defined('PUREWIKI') || die('Direct access denied.');
 
 require_once __DIR__ . '/../../core/i18n_pages.php';
+require_once __DIR__ . '/../../core/rawhtml.php';
 
 $lang = $_POST['lang'] ?? '';
 if (!isValidPageLang($lang)) {
@@ -32,7 +33,7 @@ if ($action === 'save_draft') {
     }
 
     $blocks = json_decode($blocksRaw, true);
-    if (json_last_error() !== JSON_ERROR_NONE) {
+    if (!is_array($blocks)) {
         $response['message'] = 'Invalid JSON blocks data.';
         return;
     }
@@ -82,6 +83,15 @@ if ($action === 'save_draft') {
             }
         }
 
+        // Existing raw HTML is allowed
+        $savedFiles = [$draftPath, $publishPath, $targetDir . '/page.json', $targetDir . '/page.draft.json'];
+        if ($isVirtual) {
+            $savedFiles[] = getVirtualPagesDir() . '/' . $safePath . '/page.json';
+        }
+        if (!canSaveRawHtml($blocks, $savedFiles)) {
+            $response['message'] = __('editor.raw_not_allowed');
+            return;
+        }
 
         if ($title !== null) {
             $pageData['pagetitle'] = $title;

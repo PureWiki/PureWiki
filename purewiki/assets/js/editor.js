@@ -13,6 +13,7 @@
 let currentEditorJsInstance = null;
 let currentPageData = {};
 let currentGlobalConfig = {};
+let canEditRawHtml = false;
 let publishedBlocks = [];
 let normalizedPublishedString = '[]';
 let isNewPage = false;
@@ -119,9 +120,10 @@ async function openEditor(pagePath) {
 
     titleEl.textContent = __('common.loading');
 
-    const configResult = await apiSafe('get_config', {}, { silent: true });
+    const configResult = await apiSafe('get_editor_config', {}, { silent: true });
     if (configResult && configResult.data) {
         currentGlobalConfig = configResult.data;
+        canEditRawHtml = configResult.can_edit_raw_html;
     }
 
     const result = await apiSafe('get_page', { path: pagePath, lang: currentLang }, { silent: true });
@@ -221,7 +223,11 @@ function initEditorJS(blocksData) {
                 sanitize: textSanitizer
             },
             delimiter: Delimiter,
-            raw: currentGlobalConfig.editor_show_raw !== false ? RawTool : { class: RawTool, toolbox: false },
+            raw: {
+                class: RawTool,
+                config: { locked: !canEditRawHtml },
+                toolbox: canEditRawHtml && currentGlobalConfig.editor_show_raw !== false ? undefined : false
+            },
             markdown: currentGlobalConfig.editor_show_markdown !== false ? MarkdownTool : { class: MarkdownTool, toolbox: false },
             liveMarkdown: currentGlobalConfig.editor_show_liveMarkdown !== false ? LiveMarkdownTool : { class: LiveMarkdownTool, toolbox: false },
             code: currentGlobalConfig.editor_show_code !== false ? CodePrism : { class: CodePrism, toolbox: false },
@@ -310,7 +316,9 @@ function initEditorJS(blocksData) {
                 }, 1000); // 1-second debounce
             },
             onReady: () => {
-                new DragDrop(currentEditorJsInstance, "3px dashed #007bff");
+                // Editor.js adds the toolbar when idle. Drag and drop needs it
+                const editor = currentEditorJsInstance;
+                window.requestIdleCallback(() => new DragDrop(editor, "3px dashed #007bff"), { timeout: 2000 });
                 setTimeout(() => {
                     window.pwEditorInitializing = false;
                     const draftBadgeVisible = document.getElementById('pw-editor-draft-badge')?.style.display !== 'none';
@@ -460,7 +468,8 @@ async function saveCurrentDraft(isAutoSave = false, redirectAfterSave = false) {
     if (title) params.title = title;
     params.blocks = JSON.stringify(outputData.blocks);
 
-    const result = await apiSafe('save_draft', params, { silent: isAutoSave });
+    // Show errors on auto save
+    const result = await apiSafe('save_draft', params);
 
     if (result) {
         hasUnsavedChanges = false;  

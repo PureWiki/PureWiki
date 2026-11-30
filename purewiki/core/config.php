@@ -75,6 +75,7 @@ function getGlobalConfig(bool $forceReload = false): array {
         'editor_show_math' => true,
         'editor_show_icon' => true,
         'editor_show_video' => true,
+        'editor_allow_raw_html' => false,
         'dev_debug_output'        => false,
         'dev_debug_log_max_size'  => 2,
         'dev_debug_log_max_files' => 3,

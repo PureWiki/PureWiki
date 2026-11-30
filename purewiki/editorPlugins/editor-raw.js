@@ -22,7 +22,8 @@ class RawTool {
 
     constructor({ data, config, api, readOnly }) {
         this.api = api;
-        this.readOnly = readOnly;
+        this.locked = !!(config && config.locked);
+        this.readOnly = readOnly || this.locked;
         this.data = {
             html: data.html || ''
         };
@@ -36,7 +37,7 @@ class RawTool {
 
         this.title = document.createElement('div');
         this.title.classList.add('pw-editor-raw-title');
-        this.title.textContent = typeof __ === 'function' ? __('plugins.raw_title') : 'Raw HTML:';
+        this.title.textContent = typeof __ === 'function' ? __(this.locked ? 'plugins.raw_title_locked' : 'plugins.raw_title') : 'Raw HTML:';
         this.wrapper.appendChild(this.title);
 
         this.textarea = document.createElement('textarea');

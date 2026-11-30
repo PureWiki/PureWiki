@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Fixed saved blocks being able to output unfiltered HTML without using a raw HTML block.
+- Raw HTML blocks can now only be added or changed by admins. Editors can be allowed in `Global Settings > Editor`. Existing raw HTML blocks are kept.
+
+### Fixed
+
+- Fixed hidden blocks in `Global Settings > Editor` still being shown to editors.
+- Fixed auto save sometimes not working after opening the editor.
+- Fixed errors while auto saving a draft not being shown.
 
 ## [0.3.4] - 2026-11-28
 

@@ -125,6 +125,7 @@ $apiRoutes = [
     'refresh_lock' => 'locks/locks.php',
 
     'get_config' => 'system/config.php',
+    'get_editor_config' => 'system/config.php',
     'save_config' => 'system/config.php',
     'clear_cache' => 'system/cache.php',
     'rebuild_backlinks' => 'system/cache.php',
