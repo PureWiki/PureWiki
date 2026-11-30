@@ -291,6 +291,9 @@ function parseBlocksToHtml(array $blocks, string $contextPath = '/', ?array $mai
     $parts = [];
 
     foreach ($blocks as $block) {
+        // Only extensions may set this
+        if (is_array($block)) unset($block['_rendered']);
+
         if (class_exists('ExtensionLoader')) {
             $block = ExtensionLoader::applyFilter('parser.block', $block, ['contextPath' => $contextPath]);
         }
