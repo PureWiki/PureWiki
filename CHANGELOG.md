@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed icon names in icon and callout blocks being able to contain code.
 - Fixed unfiltered HTML from pages, page titles and CSS classes being shown in the dashboard.
 - The updater now only downloads newer official PureWiki releases.
+- Fixed some unsafe links not being removed in texts and container blocks.
+- Fixed colors and sizes of container and icon blocks being able to add other CSS rules.
 
 ### Fixed
 

@@ -135,11 +135,10 @@ require_once __DIR__ . '/../core/i18n.php';
 
 /** Checks if a link URL is relative or uses http, https, mailto or tel. */
 function isSafeLinkUrl(string $url): bool {
-    $parts = parse_url(preg_replace('/[\s\x00-\x1f\x7f]+/', '', $url));
-    if ($parts === false) return false;
+    $url = preg_replace('/[\s\x00-\x1f\x7f]+/', '', $url);
 
-    $scheme = strtolower($parts['scheme'] ?? '');
-    return $scheme === '' || in_array($scheme, ['http', 'https', 'mailto', 'tel'], true);
+    if (!preg_match('~^([^/?#:]*):~', $url, $match)) return true;
+    return in_array(strtolower($match[1]), ['http', 'https', 'mailto', 'tel'], true);
 }
 
 /** Returns provider, id and hash of YouTube, Vimeo or local video url, null if unsupported. */
@@ -186,6 +185,13 @@ function parseVideoUrl(string $url): ?array {
 function sanitizeIconName(string $icon): string {
     $icon = trim($icon);
     return preg_match('/^[a-zA-Z0-9_\-:]+$/D', $icon) ? $icon : '';
+}
+
+/** Returns CSS value like color or size if valid, otherwise empty string */
+function sanitizeCssValue(string $value): string {
+    // Prevent other css rules with : and ;
+    $value = trim($value);
+    return preg_match('~^[a-zA-Z0-9#(),.%/+_\s-]+$~D', $value) ? $value : '';
 }
 
 /**
@@ -642,8 +648,8 @@ function parseBlocksToHtml(array $blocks, string $contextPath = '/', ?array $mai
                 break;
 
             case 'block':
-                $bgColor = $data['bgColor'] ?? '';
-                $textColor = $data['textColor'] ?? '';
+                $bgColor = sanitizeCssValue($data['bgColor'] ?? '');
+                $textColor = sanitizeCssValue($data['textColor'] ?? '');
                 $padding = $data['padding'] ?? '0';
                 $margin = $data['margin'] ?? '0';
                 $fullsize = !empty($data['fullsize']);
@@ -750,9 +756,9 @@ function parseBlocksToHtml(array $blocks, string $contextPath = '/', ?array $mai
                 AssetManager::requireIconify();
                 $iconName = sanitizeIconName($data['icon'] ?? '');
                 if ($iconName !== '') {
-                    $size    = trim($data['size'] ?? '');
-                    $color   = trim($data['color'] ?? '');
-                    $padding = trim($data['padding'] ?? '');
+                    $size    = sanitizeCssValue($data['size'] ?? '');
+                    $color   = sanitizeCssValue($data['color'] ?? '');
+                    $padding = sanitizeCssValue($data['padding'] ?? '');
                     $align   = trim($data['align'] ?? 'left');
 
                     $styleParts = [];
