@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Fixed editors without raw HTML permission being able to bring back removed raw HTML blocks by restoring an old version.
+
 ### Changed
 
 - Updated PHPMailer from 7.2.0 to 7.4.1

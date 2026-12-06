@@ -13,6 +13,7 @@
 defined('PUREWIKI') || die('Direct access denied.');
 
 require_once __DIR__ . '/../../core/i18n_pages.php';
+require_once __DIR__ . '/../../core/rawhtml.php';
 
 $lang = $_POST['lang'] ?? '';
 if (!isValidPageLang($lang)) {
@@ -91,6 +92,14 @@ if ($action === 'get_page_history') {
 
         if (file_exists($historyFile) && preg_match($regex, $safeFile)) {
             $draftPath = $targetDir . '/' . getPageFilename($lang, true);
+            $publishPath = $targetDir . '/' . getPageFilename($lang, false);
+
+            $historyBlocks = readJson($historyFile, [])['blocks'] ?? [];
+            if (!canSaveRawHtml(is_array($historyBlocks) ? $historyBlocks : [], [$draftPath, $publishPath])) {
+                $response['message'] = __('editor.raw_not_allowed');
+                return;
+            }
+
             if (copy($historyFile, $draftPath)) {
                 $response['success'] = true;
                 $response['message'] = 'Version restored as draft.';
