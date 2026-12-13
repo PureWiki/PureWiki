@@ -136,6 +136,17 @@ DirectoryIndex index.php
     </IfModule>
 </FilesMatch>
 
+# Block files with a script extension in the middle of the name (e.g. shell.php.png)
+<FilesMatch "(?i)\.(php[0-9]?|pht|phtml|phar|phps|cgi|pl|py|shtml)\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
 # Prevent directory listing
 Options -Indexes
 # END PureWiki

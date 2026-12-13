@@ -89,6 +89,11 @@ if ($action === 'list_media') {
                     continue;
                 }
 
+                if (hasScriptInnerExtension($name)) {
+                    $errors[] = "$name: File names with script extension are not allowed.";
+                    continue;
+                }
+
                 if ($extension === 'svg' && !isSvgSafe($tmpName)) {
                     $errors[] = "$name: SVG files with scripts are not allowed.";
                     continue;
@@ -241,6 +246,11 @@ if ($action === 'list_media') {
 
         if (!isMediaExtensionAllowed($extension)) {
             $response['message'] = "File type '$extension' is not allowed for security reasons.";
+            return;
+        }
+
+        if (hasScriptInnerExtension($newName)) {
+            $response['message'] = 'File names with script extension are not allowed.';
             return;
         }
 

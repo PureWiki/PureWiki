@@ -301,3 +301,7 @@ function isMediaExtensionAllowed($extension) {
 
     return true;
 }
+/** Returns true if filename has script extension before last one, like shell.php.png */
+function hasScriptInnerExtension(string $filename): bool {
+    return (bool) preg_match('/\.(php[0-9]?|pht|phtml|phar|phps|cgi|pl|py|shtml)\./i', basename($filename));
+}

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Fixed editors without raw HTML permission being able to bring back removed raw HTML blocks by restoring an old version.
+- Fixed editors being able to upload or rename media files with a script extension in the middle of the name like `shell.php.png`.
 
 ### Changed
 
