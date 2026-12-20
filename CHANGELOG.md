@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated PHPMailer from 7.2.0 to 7.5.0
 
+### Fixed
+
+- Fixed the visit page button in the editor and the edit button in the admin menu always opening the default language instead of the current one.
+
 ## [0.3.5] - 2026-11-30
 
 ### Security

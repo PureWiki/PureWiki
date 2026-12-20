@@ -906,7 +906,8 @@ function bindPublishAndPreviewButtons() {
             const path = titleEl ? titleEl.getAttribute('data-path') : null;
             if (path) {
                 const appRoot = window.location.pathname.split('/dashboard/')[0];
-                const fullPath = appRoot + (path.startsWith('/') ? '' : '/') + path;
+                const langPrefix = currentLang ? '/' + encodeURIComponent(currentLang) : '';
+                const fullPath = appRoot + langPrefix + (path.startsWith('/') ? '' : '/') + path;
                 const previewUrl = fullPath + (fullPath.includes('?') ? '&' : '?') + 'preview=1';
 
                 window.open(previewUrl, '_blank');

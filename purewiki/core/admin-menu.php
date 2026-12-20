@@ -30,8 +30,19 @@ function injectAdminMenu(string &$html, array $config, string $contextPath) {
         <div class="pw-admin-menu-drag-handle"></div>';
 
     if (hasRole('editor')) {
+        $editUrl = BASE_PATH . '/dashboard/edit?path=' . urlencode($contextPath);
+        $lang = defined('CURRENT_LANG') ? CURRENT_LANG : '';
+        if ($lang !== '') {
+            require_once __DIR__ . '/fs.php';
+            require_once __DIR__ . '/i18n_pages.php';
+            $pageDir = rtrim(getPageDir() . '/' . sanitizeRelativePath($contextPath), '/');
+            if (file_exists($pageDir . '/' . getPageFilename($lang, true)) || file_exists($pageDir . '/' . getPageFilename($lang, false))) {
+                $editUrl .= '&lang=' . urlencode($lang);
+            }
+        }
+
         $adminMenuHtml .= '
-        <a href="' . BASE_PATH . '/dashboard/edit?path=' . urlencode($contextPath) . '" class="pw-admin-menu-item" data-tooltip="Edit Page">
+        <a href="' . htmlspecialchars($editUrl) . '" class="pw-admin-menu-item" data-tooltip="Edit Page">
             <iconify-icon icon="mdi:pencil"></iconify-icon>
         </a>
         <a href="' . BASE_PATH . '/dashboard" class="pw-admin-menu-item" data-tooltip="Dashboard">
