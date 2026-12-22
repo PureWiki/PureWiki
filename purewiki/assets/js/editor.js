@@ -136,6 +136,7 @@ async function openEditor(pagePath) {
 
         currentPageData = result.data;
         updateEditorButtons(result.is_draft);
+        updateHistoryLabel();
 
         if (result.available_langs) {
             updateLanguageDropdownIndicators(result.available_langs);
@@ -156,7 +157,6 @@ async function openEditor(pagePath) {
         normalizedPublishedString = JSON.stringify(getNormalizedBlocks(publishedBlocks));
 
         await initEditorJS(result.data.blocks || []);
-        updateHistoryLabel();
 
         // Acquire page lock
         const lockAcquired = await acquirePageLock(pagePath);

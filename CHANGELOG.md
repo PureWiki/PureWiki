@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Improved the editor header on smaller screens.
 
+### Fixed
+
+- Fixed date in the history button of the editor showing up with a delay.
+
 ## [0.3.6] - 2026-12-21
 
 ### Security
