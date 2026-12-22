@@ -302,6 +302,7 @@ function initEditorJS(blocksData) {
                 autoSaveTimeout = setTimeout(async () => {
                     const outputData = await currentEditorJsInstance.save();
                     const isChanged = hasPageContentChanged(outputData.blocks);
+                    updateEditorSidebar(outputData.blocks);
 
                     if (isChanged) {
                         hasUnsavedChanges = true;
@@ -325,6 +326,7 @@ function initEditorJS(blocksData) {
                 // Editor.js adds the toolbar when idle. Drag and drop needs it
                 const editor = currentEditorJsInstance;
                 window.requestIdleCallback(() => new DragDrop(editor, "3px dashed #007bff"), { timeout: 2000 });
+                refreshEditorSidebar();
                 setTimeout(() => {
                     window.pwEditorInitializing = false;
                     const draftBadgeVisible = document.getElementById('pw-editor-draft-badge')?.style.display !== 'none';
@@ -468,6 +470,7 @@ async function saveCurrentDraft(isAutoSave = false, redirectAfterSave = false) {
     }
 
     const outputData = await currentEditorJsInstance.save();
+    updateEditorSidebar(outputData.blocks);
     const title = titleEl.textContent !== 'Loading...' && !titleEl.querySelector('input') ? titleEl.textContent : null;
 
     const params = { path, lang: currentLang };

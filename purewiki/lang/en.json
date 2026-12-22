@@ -334,7 +334,11 @@
         "ui_link_autocomplete_placeholder": "Search pages or paste link...",
         "ui_link_autocomplete_not_found": "Nothing found",
         "ui_link_autocomplete_title": "Link",
-        "lang_available": "Language available"
+        "lang_available": "Language available",
+        "sidebar_title": "Block Overview",
+        "sidebar_collapse": "Collapse section",
+        "sidebar_expand": "Expand section",
+        "sidebar_grid_cells": "%s cells"
     },
     "media": {
         "title": "Media Manager",

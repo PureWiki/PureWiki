@@ -334,7 +334,11 @@
         "ui_link_autocomplete_placeholder": "Suche nach Seiten oder Links...",
         "ui_link_autocomplete_not_found": "Nichts gefunden",
         "ui_link_autocomplete_title": "Link",
-        "lang_available": "Sprache verfügbar"
+        "lang_available": "Sprache verfügbar",
+        "sidebar_title": "Block-Übersicht",
+        "sidebar_collapse": "Abschnitt einklappen",
+        "sidebar_expand": "Abschnitt ausklappen",
+        "sidebar_grid_cells": "%s Zellen"
     },
     "media": {
         "title": "Medien-Manager",

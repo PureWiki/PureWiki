@@ -1758,3 +1758,92 @@ input[type=number]:focus::-webkit-inner-spin-button {
     }
 }
 
+/* Block Overview Sidebar */
+.pw-editor-sidebar h3 {
+    margin: 0 0 12px 10px;
+    font-size: 0.95rem;
+}
+
+.pw-editor-sidebar-list {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 20px;
+    font-size: 13px;
+}
+
+.pw-editor-sidebar .pw-tree-item {
+    padding-left: calc(10px + var(--pw-editor-sidebar-depth, 0) * 14px);
+}
+
+.pw-editor-sidebar button {
+    flex-shrink: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.pw-editor-sidebar .pw-editor-sidebar-jump {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 8px;
+    min-width: 0;
+    font: inherit;
+    text-align: left;
+}
+
+.pw-editor-sidebar-heading {
+    color: var(--pw-text);
+    font-weight: 600;
+}
+
+.pw-editor-sidebar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 20px;
+    font-size: 11px;
+}
+
+.pw-editor-sidebar-icon svg,
+.pw-editor-sidebar-icon iconify-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+.pw-editor-sidebar-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pw-editor-sidebar-empty {
+    font-style: italic;
+}
+
+.pw-editor-sidebar-hidden {
+    opacity: 0.55;
+}
+
+/* Keep some space above the block after jumping to it */
+.ce-block {
+    scroll-margin-top: 20px;
+}
+
+.pw-editor-sidebar:not(.pw-show) {
+    display: none;
+}
+
+/* No block overview on mobile */
+@media (max-width: 800px) {
+    .pw-editor-sidebar,
+    #pw-btn-editor-sidebar {
+        display: none;
+    }
+}

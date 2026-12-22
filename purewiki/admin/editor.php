@@ -35,6 +35,7 @@ require_once __DIR__ . '/layout_head.php';
     <header class="pw-dashboard-header pw-editor-header">
         <div class="pw-edit-header-left">
             <button id="pw-btn-back-to-dash" class="pw-btn" title="<?php echo __('editor.back_to_dashboard'); ?>" aria-label="<?php echo __('editor.back_to_dashboard'); ?>"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button>
+            <button id="pw-btn-editor-sidebar" class="pw-btn" title="<?php echo __('editor.sidebar_title'); ?>" aria-label="<?php echo __('editor.sidebar_title'); ?>" aria-controls="pw-editor-sidebar" aria-expanded="false"><iconify-icon icon="mdi:page-layout-sidebar-left"></iconify-icon></button>
             <h2 id="pw-editor-title" class="pw-editor-title" title="Double click to edit" data-path="<?php echo htmlspecialchars($editPath); ?>"><?php echo __('common.loading'); ?></h2>
             <span id="pw-editor-draft-badge" class="pw-draft-badge" style="display: none;"><?php echo __('editor.draft_badge'); ?></span>
         </div>
@@ -95,6 +96,12 @@ require_once __DIR__ . '/layout_head.php';
     </header>
 
     <div class="pw-dashboard-container">
+
+        <!-- Block Overview Sidebar -->
+        <aside id="pw-editor-sidebar" class="pw-dashboard-sidebar pw-editor-sidebar" aria-label="<?php echo __('editor.sidebar_title'); ?>">
+            <h3><?php echo __('editor.sidebar_title'); ?></h3>
+            <ul id="pw-editor-sidebar-list" class="pw-editor-sidebar-list"></ul>
+        </aside>
 
         <!-- Edit Page Container -->
         <div id="pw-edit-container" class="pw-edit-container">
@@ -162,6 +169,7 @@ endif; ?>
     <script>window.PW_DEBUG = <?php echo !empty(getGlobalConfig()['dev_debug_output']) ? 'true' : 'false'; ?>;</script>
     <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/editor-sanitize.js"></script>
     <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/editor.js"></script>
+    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/editor-sidebar.js"></script>
     <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/imageDialog.js"></script>
     <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/notify.js"></script>
     <script>
