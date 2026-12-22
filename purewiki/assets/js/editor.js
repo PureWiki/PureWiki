@@ -120,13 +120,16 @@ async function openEditor(pagePath) {
 
     titleEl.textContent = __('common.loading');
 
-    const configResult = await apiSafe('get_editor_config', {}, { silent: true });
+    const [configResult, result] = await Promise.all([
+        apiSafe('get_editor_config', {}, { silent: true }),
+        apiSafe('get_page', { path: pagePath, lang: currentLang }, { silent: true })
+    ]);
+
     if (configResult && configResult.data) {
         currentGlobalConfig = configResult.data;
         canEditRawHtml = configResult.can_edit_raw_html;
     }
 
-    const result = await apiSafe('get_page', { path: pagePath, lang: currentLang }, { silent: true });
     if (result && result.data) {
         // Sanitize both versions, otherwise the page counts as changed
         result.data.blocks = sanitizeBlocks(result.data.blocks);
