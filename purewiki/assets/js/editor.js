@@ -159,9 +159,9 @@ async function openEditor(pagePath) {
         // Cache normalized string
         normalizedPublishedString = JSON.stringify(getNormalizedBlocks(publishedBlocks));
 
-        await initEditorJS(result.data.blocks || []);
+        const editorReady = initEditorJS(result.data.blocks || []);
 
-        // Acquire page lock
+        // Acquire page lock, don't wait for editor so nobody can edit a locked page
         const lockAcquired = await acquirePageLock(pagePath);
         if (!lockAcquired) return;
 
@@ -179,6 +179,8 @@ async function openEditor(pagePath) {
                 return fd;
             })());
         });
+
+        await editorReady;
     } else {
         const msg = result ? result.message : __('editor.failed_load_page');
         titleEl.textContent = __('editor.error_loading_page');

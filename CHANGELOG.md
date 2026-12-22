@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed date in the history button of the editor showing up with a delay.
 - Fixed the history button showing the old date after publishing a page.
 - Fixed wrong tooltip of the history button in the editor.
+- Fixed locked pages being editable for about a second after opening the editor.
 
 ## [0.3.6] - 2026-12-21
 
