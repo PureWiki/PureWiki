@@ -25,7 +25,7 @@ function injectAdminMenu(string &$html, array $config, string $contextPath) {
     }
 
     $adminMenuHtml = '
-    <link rel="stylesheet" href="' . BASE_PATH . '/purewiki/assets/css/admin-menu.css">
+    <link rel="stylesheet" href="' . getAssetUrl('/purewiki/assets/css/admin-menu.css') . '">
     <div class="pw-admin-menu" id="pw-admin-menu">
         <div class="pw-admin-menu-drag-handle"></div>';
 
@@ -72,7 +72,7 @@ function injectAdminMenu(string &$html, array $config, string $contextPath) {
             window.location.href = window.PW_BASE_PATH + "/";
         }
     </script>
-    <script src="' . BASE_PATH . '/purewiki/assets/js/admin-menu.js"></script>';
+    <script src="' . getAssetUrl('/purewiki/assets/js/admin-menu.js') . '"></script>';
 
     if (str_contains($html, '</body>')) {
         $html = str_replace('</body>', $adminMenuHtml . '</body>', $html);

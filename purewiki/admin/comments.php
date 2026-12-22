@@ -53,14 +53,14 @@ require_once __DIR__ . '/layout_head.php';
     </div>
 
     <?php echo getLanguageScript(); ?>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/i18n.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/core.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/i18n.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/core.js'); ?>"></script>
     <?php
     $config = getGlobalConfig();
     ?>
     <script>window.PW_DEBUG = <?php echo !empty($config['dev_debug_output']) ? 'true' : 'false'; ?>;</script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/notify.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/comments.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/notify.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/comments.js'); ?>"></script>
 
     <!-- Templates -->
     <template id="tpl-comment-row">

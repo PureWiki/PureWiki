@@ -248,7 +248,7 @@ require_once __DIR__ . '/layout_head.php';
         </div>
     </div>
 
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/notify.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/notify.js'); ?>"></script>
     <?php
     $catalogs = [];
     foreach (array_keys(getAvailableLanguages()) as $code) {

@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the history button showing the old date after publishing a page.
 - Fixed wrong tooltip of the history button in the editor.
 - Fixed locked pages being editable for about a second after opening the editor.
+- Fixed browsers using old dashboard scripts and styles after an update.
 
 ## [0.3.6] - 2026-12-21
 

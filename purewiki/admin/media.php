@@ -144,12 +144,12 @@ require_once __DIR__ . '/layout_head.php';
 
     <!-- Scripts -->
     <?php echo getLanguageScript(); ?>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/i18n.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/core.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/i18n.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/core.js'); ?>"></script>
     <script>window.PW_DEBUG = <?php echo !empty(getGlobalConfig()['dev_debug_output']) ? 'true' : 'false'; ?>;</script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/notify.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/notify.js'); ?>"></script>
     <?php echo AssetManager::getScripts('footer'); ?>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/image_editor.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/image_editor.js'); ?>"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             initDialogSystem();

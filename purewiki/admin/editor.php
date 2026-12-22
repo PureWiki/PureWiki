@@ -20,7 +20,7 @@ require_once __DIR__ . '/../core/misc.php';
 $editPath = $_GET['path'] ?? '/';
 $editLang = $_GET['lang'] ?? '';
 $pageTitle = 'PureWiki - ' . __('editor.title');
-$extraCss = [BASE_PATH . '/purewiki/assets/css/editor.css'];
+$extraCss = [getAssetUrl('/purewiki/assets/css/editor.css')];
 $config = getGlobalConfig();
 
 // Only include KaTeX JS and CSS if Math plugin enabled in config
@@ -121,39 +121,39 @@ require_once __DIR__ . '/layout_head.php';
     <script src="https://cdn.jsdelivr.net/npm/@editorjs/header@2.8.9"></script>
     <script src="https://cdn.jsdelivr.net/npm/@editorjs/list@2.0.9"></script>
     <script src="https://cdn.jsdelivr.net/npm/@editorjs/delimiter@1.4.2"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-raw.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-raw.js'); ?>"></script>
     <script src="https://cdn.jsdelivr.net/npm/@editorjs/table@2.4.5"></script>
     <script src="https://cdn.jsdelivr.net/npm/@editorjs/underline@1.2.1"></script>
     <script src="https://cdn.jsdelivr.net/npm/@editorjs/marker@1.4.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/@editorjs/link-autocomplete@0.1.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/editorjs-drag-drop@1.1.15"></script>
     <!-- PureWiki Editor.js Plugins -->
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-image.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-video.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-markdown.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-live-markdown.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-pagelist.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-pageinclude.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-toc.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-code-prism.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-callout.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-css-class-tune.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-duplicate-tune.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-text-align-tune.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-hidden-tune.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-accordion.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-snippet.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-grid.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-block.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-inline-code.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-math.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/editorPlugins/editor-icon.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-image.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-video.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-markdown.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-live-markdown.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-pagelist.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-pageinclude.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-toc.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-code-prism.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-callout.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-css-class-tune.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-duplicate-tune.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-text-align-tune.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-hidden-tune.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-accordion.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-snippet.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-grid.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-block.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-inline-code.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-math.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/editorPlugins/editor-icon.js'); ?>"></script>
 
 <?php if (class_exists('ExtensionLoader')):
     foreach (ExtensionLoader::getAll() as $extId):
         $meta = ExtensionLoader::getMeta($extId);
         foreach ($meta['editor_plugins'] ?? [] as $plugin):
-            $pluginPath = BASE_PATH . '/extensions/' . $extId . '/editorPlugins/' . basename($plugin);
+            $pluginPath = getAssetUrl('/extensions/' . $extId . '/editorPlugins/' . basename($plugin));
             echo '    <script src="' . htmlspecialchars($pluginPath) . '"></script>' . "\n";
         endforeach;
     endforeach;
@@ -163,15 +163,15 @@ require_once __DIR__ . '/layout_head.php';
 endif; ?>
     <!-- Core Scripts -->
     <?php echo getLanguageScript(); ?>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/i18n.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/page-picker.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/core.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/i18n.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/page-picker.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/core.js'); ?>"></script>
     <script>window.PW_DEBUG = <?php echo !empty(getGlobalConfig()['dev_debug_output']) ? 'true' : 'false'; ?>;</script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/editor-sanitize.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/editor.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/editor-sidebar.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/imageDialog.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/notify.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/editor-sanitize.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/editor.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/editor-sidebar.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/imageDialog.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/notify.js'); ?>"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             initDialogSystem();

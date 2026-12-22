@@ -19,7 +19,7 @@ $pagePath  = $_GET['path'] ?? '/';
 $pageLang  = $_GET['lang'] ?? '';
 $pageTitle = __('editor.page_settings_title') . ' - PureWiki';
 $config    = getGlobalConfig();
-$extraCss  = [BASE_PATH . '/purewiki/assets/css/editor.css'];
+$extraCss  = [getAssetUrl('/purewiki/assets/css/editor.css')];
 require_once __DIR__ . '/layout_head.php';
 ?>
 <body class="pw-dashboard-body">
@@ -237,12 +237,12 @@ require_once __DIR__ . '/layout_head.php';
 
     <!-- Scripts -->
     <?php echo getLanguageScript(); ?>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/i18n.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/core.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/i18n.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/core.js'); ?>"></script>
     <script>window.PW_DEBUG = <?php echo !empty(getGlobalConfig()['dev_debug_output']) ? 'true' : 'false'; ?>;</script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/notify.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/imageDialog.js"></script>
-    <script src="<?php echo BASE_PATH; ?>/purewiki/assets/js/pageSettings.js"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/notify.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/imageDialog.js'); ?>"></script>
+    <script src="<?php echo getAssetUrl('/purewiki/assets/js/pageSettings.js'); ?>"></script>
     
 </body>
 </html>

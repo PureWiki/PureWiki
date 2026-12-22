@@ -188,6 +188,12 @@ function getExtensionsDir(): string {
     return realpath(__DIR__ . '/../../extensions') ?: __DIR__ . '/../../extensions';
 }
 
+/** Returns the URL of a CSS or JS file. Contains modified time so browsers load changed files after an update. */
+function getAssetUrl(string $path): string {
+    $file = __DIR__ . '/../..' . $path;
+    return BASE_PATH . $path . (is_file($file) ? '?v=' . filemtime($file) : '');
+}
+
 /** Returns the absolute path to the themes directory. */
 function getThemesDir(): string {
     return realpath(__DIR__ . '/../../themes') ?: __DIR__ . '/../../themes';
