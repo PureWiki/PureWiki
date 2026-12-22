@@ -1089,20 +1089,6 @@ body.pw-sidebar-resizing .pw-sidebar-resizer {
     gap: 0.5rem;
 }
 
-@media (max-width: 1023px) {
-    .pw-edit-header-right .pw-btn {
-        font-size: 0;
-        padding: 8px;
-        width: 40px;
-        height: 40px;
-        gap: 0;
-    }
-    .pw-edit-header-right .pw-btn iconify-icon {
-        font-size: 20px;
-        margin: 0;
-    }
-}
-
 .pw-editor-title {
     margin: 0;
     font-size: 1.5rem;
@@ -1846,46 +1832,6 @@ h3.pw-settings-subheading {
     .pw-dashboard-header .pw-header-right .pw-btn iconify-icon {
         font-size: 20px;
         margin: 0;
-    }
-
-    /* Editor header on mobile */
-    .pw-editor-header.pw-dashboard-header {
-        height: auto;
-        min-height: auto;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 12px 15px;
-        gap: 12px;
-    }
-
-    .pw-editor-header .pw-edit-header-left {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        width: 100%;
-        justify-content: flex-start;
-    }
-
-    .pw-editor-header .pw-edit-header-left .pw-editor-title {
-        font-size: 1.25rem;
-        word-break: break-word;
-    }
-
-    .pw-editor-header .pw-edit-header-center {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        width: 100%;
-    }
-
-    .pw-editor-header .pw-edit-header-right {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 8px;
-        width: 100%;
     }
 
     .pw-dashboard-container {

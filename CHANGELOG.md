@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added a sidebar to the editor with an overview of all blocks.
 
+### Changed
+
+- Improved the editor header on smaller screens.
+
 ## [0.3.6] - 2026-12-21
 
 ### Security

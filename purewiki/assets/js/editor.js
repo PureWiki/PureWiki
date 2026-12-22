@@ -88,9 +88,9 @@ function updateEditorButtons(isDraft) {
     if (btnDeleteDraft) btnDeleteDraft.style.display = isDraft ? 'inline-block' : 'none';
     if (btnPublish) btnPublish.disabled = !isDraft;
     if (btnPreview) {
-        btnPreview.innerHTML = isDraft
-            ? '<iconify-icon icon="mdi:eye"></iconify-icon> ' + __('editor.preview')
-            : '<iconify-icon icon="mdi:eye"></iconify-icon> ' + __('editor.visit_page');
+        const label = __(isDraft ? 'editor.preview' : 'editor.visit_page');
+        btnPreview.innerHTML = '<iconify-icon icon="mdi:eye"></iconify-icon> ' + label;
+        btnPreview.title = label;
     }
 }
 
@@ -967,6 +967,12 @@ function bindEditorShortcuts() {
 function bindTitleInlineEditing() {
     const titleEl = document.getElementById('pw-editor-title');
     if (!titleEl) return;
+
+    // Long titles are cut off, so show the full one in the tooltip
+    const titleHint = titleEl.title;
+    titleEl.addEventListener('mouseenter', () => {
+        titleEl.title = titleEl.textContent + '\n' + titleHint;
+    });
 
     titleEl.addEventListener('dblclick', function() {
         if (this.querySelector('input')) return;

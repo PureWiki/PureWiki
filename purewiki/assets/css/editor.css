@@ -491,9 +491,117 @@
     max-width: 360px;
 }
 
-/* Editor Header Overrides */
+/* Editor Header */
+.pw-editor-header {
+    gap: 16px;
+}
+
+.pw-editor-header .pw-edit-header-left {
+    min-width: 0;
+}
+
+.pw-editor-header .pw-edit-header-center {
+    gap: 16px;
+}
+
+.pw-editor-header .pw-edit-header-center,
+.pw-editor-header .pw-edit-header-right,
+.pw-editor-header .pw-btn,
+.pw-editor-header .pw-draft-badge {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
 .pw-editor-title {
+    min-width: 0;
     font-size: 1.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Icons only, publish keeps its text */
+@media (max-width: 1499px) {
+    .pw-editor-header .pw-edit-header-right .pw-btn {
+        height: 40px;
+    }
+
+    .pw-editor-header .pw-edit-header-right .pw-btn:not(#pw-btn-publish) {
+        width: 40px;
+        padding: 0;
+        font-size: 0;
+        gap: 0;
+    }
+
+    .pw-editor-header .pw-edit-header-right iconify-icon {
+        font-size: 20px;
+    }
+}
+
+/* Two rows, title and publish on top */
+@media (max-width: 1099px) {
+    .pw-editor-header.pw-dashboard-header {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px 15px;
+        gap: 10px 6px;
+    }
+
+    .pw-editor-header .pw-edit-header-left {
+        flex: 1 1 0;
+        min-width: calc(100% - 200px);
+        gap: 10px;
+    }
+
+    /* Buttons become direct header items, so publish can move to the first row */
+    .pw-editor-header .pw-edit-header-right {
+        display: contents;
+    }
+
+    .pw-editor-header #pw-btn-publish {
+        order: 1;
+    }
+
+    .pw-editor-header .pw-edit-header-center {
+        order: 2;
+        gap: 6px;
+        margin-right: auto;
+    }
+
+    .pw-editor-header .pw-edit-header-right .pw-btn:not(#pw-btn-publish) {
+        order: 3;
+    }
+}
+
+@media (max-width: 600px) {
+    .pw-editor-header .pw-edit-header-left {
+        min-width: calc(100% - 50px);
+    }
+
+    .pw-editor-header #pw-btn-publish {
+        width: 40px;
+        padding: 0;
+        font-size: 0;
+        gap: 0;
+    }
+
+    .pw-editor-header .pw-history-dropdown > .pw-btn,
+    .pw-editor-header .pw-edit-header-right .pw-btn:not(#pw-btn-publish) {
+        height: 36px;
+    }
+
+    .pw-editor-header .pw-history-dropdown > .pw-btn {
+        padding: 0 10px;
+    }
+
+    .pw-editor-header .pw-edit-header-right .pw-btn:not(#pw-btn-publish) {
+        width: 36px;
+    }
+
+    #pw-history-label,
+    #pw-btn-lang > iconify-icon:first-child {
+        display: none;
+    }
 }
 
 /* Callout Block */

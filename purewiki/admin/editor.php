@@ -46,7 +46,7 @@ require_once __DIR__ . '/layout_head.php';
                 $defLang = $config['i18n_default_lang'] ?? 'de';
                 $suppLangs = $config['i18n_supported_langs'] ?? [];
             ?>
-            <div class="pw-lang-switcher pw-history-dropdown" id="pw-lang-switcher-container" style="margin-right: 1rem;">
+            <div class="pw-lang-switcher pw-history-dropdown" id="pw-lang-switcher-container">
                 <button id="pw-btn-lang" class="pw-btn" title="<?php echo __('editor.language'); ?>" aria-label="<?php echo __('editor.language'); ?>">
                     <iconify-icon icon="mdi:translate"></iconify-icon>
                     <span id="pw-lang-label" data-lang="<?php echo htmlspecialchars($editLang); ?>" style="font-weight: 600; min-width: 20px; text-align: center; display: inline-block;">
@@ -85,13 +85,13 @@ require_once __DIR__ . '/layout_head.php';
             </div>
         </div>
         <div class="pw-edit-header-right">
-            <button id="pw-btn-delete-draft" class="pw-btn pw-btn-danger" style="display: none;"><iconify-icon icon="mdi:delete-outline"></iconify-icon> <?php echo __('editor.delete_draft'); ?></button>
-            <button id="pw-btn-preview" class="pw-btn"><iconify-icon icon="mdi:eye"></iconify-icon> <?php echo __('editor.preview'); ?></button>
-            <button id="pw-btn-media" class="pw-btn" onclick="window.location.href=window.PW_BASE_PATH+'/dashboard/media?from='+encodeURIComponent(window.location.pathname+window.location.search)"><iconify-icon icon="mdi:image-multiple"></iconify-icon> <?php echo __('dashboard.media'); ?></button>
+            <button id="pw-btn-delete-draft" class="pw-btn pw-btn-danger" style="display: none;" title="<?php echo __('editor.delete_draft'); ?>"><iconify-icon icon="mdi:delete-outline"></iconify-icon> <?php echo __('editor.delete_draft'); ?></button>
+            <button id="pw-btn-preview" class="pw-btn" title="<?php echo __('editor.preview'); ?>"><iconify-icon icon="mdi:eye"></iconify-icon> <?php echo __('editor.preview'); ?></button>
+            <button id="pw-btn-media" class="pw-btn" title="<?php echo __('dashboard.media'); ?>" onclick="window.location.href=window.PW_BASE_PATH+'/dashboard/media?from='+encodeURIComponent(window.location.pathname+window.location.search)"><iconify-icon icon="mdi:image-multiple"></iconify-icon> <?php echo __('dashboard.media'); ?></button>
             <?php if (!str_starts_with($editPath, '/_virtual/') && !str_starts_with($editPath, '/_snippets/')): ?>
-            <button id="pw-btn-page-settings" class="pw-btn"><iconify-icon icon="mdi:cog"></iconify-icon> <?php echo __('editor.page_settings'); ?></button>
+            <button id="pw-btn-page-settings" class="pw-btn" title="<?php echo __('editor.page_settings'); ?>"><iconify-icon icon="mdi:cog"></iconify-icon> <?php echo __('editor.page_settings'); ?></button>
             <?php endif; ?>
-            <button id="pw-btn-publish" class="pw-btn pw-btn-primary"><iconify-icon icon="mdi:publish"></iconify-icon> <?php echo __('editor.publish'); ?></button>
+            <button id="pw-btn-publish" class="pw-btn pw-btn-primary" title="<?php echo __('editor.publish'); ?>"><iconify-icon icon="mdi:publish"></iconify-icon> <?php echo __('editor.publish'); ?></button>
         </div>
     </header>
 
