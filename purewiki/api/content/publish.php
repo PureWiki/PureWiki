@@ -91,6 +91,7 @@ if ($targetDir && isPathInDir($targetDir, $pagesDir) && is_dir($targetDir)) {
 
             require_once __DIR__ . '/../../core/notify.php';
             $publishedData = readJson($publishPath, []);
+            $response['date_modified'] = $publishedData['DateModified'] ?? '';
             $langPrefix = $lang !== '' ? $lang . '/' : '';
             notifyAdmin('publish', __n('notify.page_published_title'), [
                 __n('notify.title') => $publishedData['pagetitle'] ?? '',

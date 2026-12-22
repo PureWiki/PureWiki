@@ -512,6 +512,7 @@ async function publishPage() {
 
     if (result) {
         updateEditorButtons(false);
+        if (result.date_modified) currentPageData.DateModified = result.date_modified;
         updateHistoryLabel();
 
         if (autoSaveTimeout) {

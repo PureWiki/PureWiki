@@ -77,7 +77,7 @@ require_once __DIR__ . '/layout_head.php';
             </div>
             <?php endif; ?>
             <div class="pw-history-dropdown" id="pw-history-dropdown">
-                <button id="pw-btn-history" class="pw-btn" title="<?php echo __('editor.page_settings'); ?>" aria-label="<?php echo __('editor.page_settings'); ?>">
+                <button id="pw-btn-history" class="pw-btn" title="<?php echo __('settings.page_history'); ?>" aria-label="<?php echo __('settings.page_history'); ?>">
                     <iconify-icon icon="mdi:history"></iconify-icon>
                     <span id="pw-history-label">&ndash;</span>
                 </button>
