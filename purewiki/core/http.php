@@ -69,6 +69,11 @@ function resolvePublicIp(string $url): ?string {
  * @return string|false The response body, or false on failure.
  */
 function fetchMarkdownUrl(string $url) {
+    // Content and TOC use same URL, so fetch only once per request
+    static $cache = [];
+    if (array_key_exists($url, $cache)) return $cache[$url];
+    $cache[$url] = false;
+
     // Validate URL scheme
     if (!filter_var($url, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $url)) {
         return false;
@@ -114,7 +119,11 @@ function fetchMarkdownUrl(string $url) {
         error_log("PureWiki cURL Error ($url): " . curl_error($ch));
     }
 
-    return ($httpCode >= 200 && $httpCode < 300 && $content !== false) ? $content : false;
+    if ($httpCode >= 200 && $httpCode < 300 && $content !== false) {
+        $cache[$url] = $content;
+    }
+
+    return $cache[$url];
 }
 
 /** Returns scheme and host of current request, like https://domain.de. */
