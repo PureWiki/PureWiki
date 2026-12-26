@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Fixed editors being able to read content from internal network addresses with the Live Markdown block.
+
 ### Added
 
 - Added a sidebar to the editor with an overview of all blocks.

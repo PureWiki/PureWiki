@@ -36,33 +36,34 @@ function applyCurlSslOptions($ch): void {
     }
 }
 
-/**
- * Checks if a hostname resolves to a private or reserved IP address.
- *
- * @param string $url
- * @return bool True if safe (public IP), false if unsafe (private/local IP).
- */
-function isSafeUrlTarget(string $url): bool {
-    $host = parse_url($url, PHP_URL_HOST);
-    if (!$host) return false;
-
-    // DNS pre-flight check to block non-resolving or malformed domains.
-    $ip = gethostbyname($host);
-
-    if ($ip === $host && !filter_var($host, FILTER_VALIDATE_IP)) {
+/** Checks if IP is a public IPv4 address. */
+function isPublicIpv4(string $ip): bool {
+    if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
         return false;
     }
 
-    // SSRF protection: block IP addresses pointing to loopback or internal LAN
-    // (like cloud metadata endpoints, internal APIs).
-    return filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false;
+    // Not covered by PHP filter flags: 100.64.0.0/10 (CGNAT), 192.0.0.0/24, 198.18.0.0/15 and 224.0.0.0/4 (multicast)
+    return !preg_match('/^(100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])|192\.0\.0|198\.1[89]|22[4-9]|23\d)\./', $ip);
+}
+
+/** Returns the IPv4 address of a URL host, null if it does not resolve or any of its addresses is not public. */
+function resolvePublicIp(string $url): ?string {
+    $host = parse_url($url, PHP_URL_HOST);
+    $ips = $host ? gethostbynamel($host) : false;
+    if (!$ips) return null;
+
+    foreach ($ips as $ip) {
+        if (!isPublicIpv4($ip)) return null;
+    }
+
+    return $ips[0];
 }
 
 /**
  * Fetches content from a given URL with a timeout.
  *
- * Includes SSRF protection: validates scheme, blocks private IPs and disables
- * redirect following to prevent bypass via Location headers.
+ * Validates scheme, blocks private IPs, connects only
+ * to the checked IP and disables redirect following to prevent bypass via Location headers.
  *
  * @param string $url
  * @return string|false The response body, or false on failure.
@@ -74,30 +75,15 @@ function fetchMarkdownUrl(string $url) {
     }
 
     // Prevent fetching local or internal network IPs
-    if (!isSafeUrlTarget($url)) {
-        error_log("PureWiki Security: Blocked SSRF attempt for URL: $url");
+    $ip = resolvePublicIp($url);
+    if ($ip === null) {
+        error_log("PureWiki: Blocked SSRF attempt for URL: $url");
         return false;
     }
 
-    // Fallback if PHP cURL extension is missing
+    // No fallback without cURL. PHP streams cannot be pinned to checked IP
     if (!function_exists('curl_init')) {
-        $wrappers = stream_get_wrappers();
-        if (in_array('https', $wrappers)) {
-            $context = stream_context_create([
-                'http' => [
-                    'method'          => 'GET',
-                    'timeout'         => 5,
-                    'header'          => "User-Agent: PureWiki Fetcher/1.0\r\n",
-                    // Disable following redirects in fallback to prevent SSRF via redirect
-                    'follow_location' => 0
-                ],
-                'ssl' => [
-                    'verify_peer'      => true,
-                    'verify_peer_name' => true
-                ]
-            ]);
-            return @file_get_contents($url, false, $context);
-        }
+        error_log('PureWiki: PHP cURL extension is required to fetch remote Markdown.');
         return false;
     }
 
@@ -115,6 +101,9 @@ function fetchMarkdownUrl(string $url) {
     // Force IPv4 resolution. Some SSRF filters strictly check IPv4 blocks.
     // If cURL uses IPv6, it might bypass the local filter_var validation entirely.
     curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+
+    // Connect to checked IP
+    curl_setopt($ch, CURLOPT_CONNECT_TO, ["::$ip:"]);
 
     applyCurlSslOptions($ch);
 
