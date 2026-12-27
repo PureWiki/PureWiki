@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed locked pages being editable for about a second after opening the editor.
 - Fixed browsers using old dashboard scripts and styles after an update.
 - Fixed page redirects only working for the default language.
+- Fixed redirects to another wiki page leading outside of the wiki if it is installed in a subfolder.
 
 ## [0.3.6] - 2026-12-21
 

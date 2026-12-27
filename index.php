@@ -267,6 +267,10 @@ if (str_starts_with($path, '/dashboard/login')) {
         // Redirect is only saved in page.json and applies to all languages
         $redirectData = $lang === '' ? $pageData : readJson(dirname($pageJsonPath) . '/page.json', null);
         $redirectUrl = !empty($redirectData['Settings']['enable_redirect']) ? ($redirectData['Settings']['redirect_url'] ?? '') : '';
+
+        if (str_starts_with($redirectUrl, '/') && !str_starts_with($redirectUrl, '//') && !str_starts_with($redirectUrl . '/', BASE_PATH . '/')) {
+            $redirectUrl = BASE_PATH . $redirectUrl;
+        }
         $redirectUrl = localizePageUrl($redirectUrl, $lang);
         $currentUrl = BASE_PATH . ($lang === '' ? '' : '/' . $lang) . $path;
 
