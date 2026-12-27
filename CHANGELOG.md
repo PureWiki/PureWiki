@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Improved the editor header on smaller screens.
 - Pages with a Live Markdown block load faster, since the file is only fetched once per page view.
+- Redirects to another wiki page now keep the language of the visitor if the target page is translated.
 
 ### Fixed
 

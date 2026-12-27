@@ -13,6 +13,7 @@
 defined('PUREWIKI') || die('Direct access denied.');
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/fs.php';
 
 /** Get configured supported languages */
 function getSupportedPageLangs(): array {
@@ -85,6 +86,21 @@ function getPageFilename(string $lang, bool $isDraft = false): string {
         return $isDraft ? 'page.draft.json' : 'page.json';
     }
     return $isDraft ? 'page.draft.' . $lang . '.json' : 'page.' . $lang . '.json';
+}
+
+/** Adds the language prefix to an internal URL if page has a published translation */
+function localizePageUrl(string $url, string $lang): string {
+    if ($lang === '' || str_starts_with($url, '//') || !str_starts_with($url, BASE_PATH . '/')) {
+        return $url;
+    }
+
+    $target = substr($url, strlen(BASE_PATH));
+    $path = rawurldecode(preg_split('/[?#]/', $target)[0]);
+    // Keep URLs that already have a language prefix
+    if (detectLangFromPath($path) !== '') return $url;
+
+    $pageFile = rtrim(getPageDir(), '/') . rtrim(sanitizePath($path), '/') . '/' . getPageFilename($lang);
+    return file_exists($pageFile) ? BASE_PATH . '/' . $lang . $target : $url;
 }
 
 /** Check if page translation exists */
