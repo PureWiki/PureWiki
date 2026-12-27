@@ -44,9 +44,11 @@ echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"' . $xhtmlNs . 
 /** Returns true if page file is published, public and has no active redirect. */
 function isIndexablePage(string $pageFile): bool {
     $data = file_exists($pageFile) ? readJson($pageFile, null) : null;
-    return is_array($data)
-        && empty($data['isPrivate'])
-        && (empty($data['Settings']['enable_redirect']) || empty($data['Settings']['redirect_url']));
+    if (!is_array($data) || !empty($data['isPrivate'])) return false;
+
+    // Redirects are only saved in page.json
+    if (basename($pageFile) !== 'page.json') return true;
+    return empty($data['Settings']['enable_redirect']) || empty($data['Settings']['redirect_url']);
 }
 
 /** Returns the lastmod tag from DateModified of page file or empty string if date is missing. */

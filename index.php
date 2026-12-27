@@ -263,13 +263,18 @@ if (str_starts_with($path, '/dashboard/login')) {
     // Check for redirects before rendering (except in preview mode)
     if (!$isPreview && file_exists($pageJsonPath)) {
         $pageData = readJson($pageJsonPath, null);
-        
+
+        // Redirect is only saved in page.json and applies to all languages
+        $redirectData = $lang === '' ? $pageData : readJson(dirname($pageJsonPath) . '/page.json', null);
+        $redirectUrl = !empty($redirectData['Settings']['enable_redirect']) ? ($redirectData['Settings']['redirect_url'] ?? '') : '';
+        $currentUrl = BASE_PATH . ($lang === '' ? '' : '/' . $lang) . $path;
+
         if (!empty($pageData['isPrivate']) && !isLoggedIn()) {
             // Private pages render the 404 page if user is not logged in
             $pageJsonPath = '';
-        } elseif (!empty($pageData['Settings']['enable_redirect']) && !empty($pageData['Settings']['redirect_url'])) {
-            // Custom redirect
-            header('Location: ' . $pageData['Settings']['redirect_url']);
+        } elseif ($redirectUrl !== '' && rtrim($redirectUrl, '/') !== rtrim($currentUrl, '/')) {
+            // Custom redirect. Skipped if it points to current page
+            header('Location: ' . $redirectUrl);
             exit;
         }
     }
