@@ -6,9 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Blocks from extensions can now be used inside of grid, accordion and container blocks.
+- Extensions can now change the HTML of single blocks with the `renderer.block_html` hook.
+- Extensions that need a newer PureWiki version can no longer be enabled.
+
 ### Fixed
 
 - Fixed a faulty extension being able to break all pages and the dashboard.
+- Fixed hidden blocks from extensions still showing up on the page.
+- Fixed CSS class and text alignment not being applied to blocks from extensions.
 
 ## [0.3.7] - 2026-12-27
 

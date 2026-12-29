@@ -15,6 +15,7 @@ defined('PUREWIKI') || die('Direct access denied.');
 
 require_once __DIR__ . '/fs.php';
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/../version.php';
 
 class ExtensionLoader {
 
@@ -67,6 +68,12 @@ class ExtensionLoader {
             // Skip if the extension is not enabled.
             $enabled = $extensionStates[$entry]['enabled'] ?? false;
             if (!$enabled) continue;
+
+            if (!self::isCompatible($meta)) {
+                pw_debug("Extension '{$entry}' needs a newer PureWiki version", ['min' => $meta['min_purewiki_version']], 'ERROR', 'ext-loader');
+                error_log("ExtensionLoader: '{$entry}' needs PureWiki {$meta['min_purewiki_version']} or newer.");
+                continue;
+            }
 
             self::bootExtension($entry, $extDir, $meta);
         }
@@ -192,6 +199,12 @@ class ExtensionLoader {
      */
     public static function getUrl(string $id): string {
         return (defined('BASE_PATH') ? BASE_PATH : '') . '/extensions/' . $id;
+    }
+
+    /** Checks if PureWiki is new enough for the extension. */
+    public static function isCompatible(array $meta): bool {
+        $min = $meta['min_purewiki_version'] ?? '';
+        return !is_string($min) || $min === '' || version_compare(PUREWIKI_VERSION, ltrim($min, 'vV'), '>=');
     }
 
     /**

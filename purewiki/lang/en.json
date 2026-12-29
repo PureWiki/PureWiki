@@ -735,6 +735,7 @@
         "ext_uninstall_title": "Uninstall %s",
         "ext_uninstall_confirm": "Are you sure you want to permanently uninstall \"%s\"? This will delete all its files and configuration.",
         "ext_uninstalled": "Extension uninstalled successfully.",
+        "ext_requires_version": "This extension requires PureWiki %s or newer.",
         "error_load_extensions": "Failed to load extensions.",
         "no_extensions_found": "No extensions found in the extensions/ directory.",
         "debug_log_viewer": "Debug Log",
