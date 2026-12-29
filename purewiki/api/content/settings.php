@@ -49,21 +49,23 @@ if ($targetDir) {
     $draftSaved   = true;
     $base         = [];
 
-    // Apply to published file if exists
+    // Apply to both files before writing
     if ($hasPublish || !$hasDraft) {
         // Broken file -> throw, otherwise only settings are left
         $base = readJsonFileIfExists($publishPath);
         $base = applyPageSettings($base, $_POST);
-        $publishSaved  = writeJsonFile($publishPath, $base);
     }
-
-    // Apply to draft file if exists
     if ($hasDraft) {
         $draftContent = readJsonFileIfExists($draftPath, $base);
         $draftContent = applyPageSettings($draftContent, $_POST);
-        $draftSaved = writeJsonFile($draftPath, $draftContent);
     }
 
+    if ($hasPublish || !$hasDraft) {
+        $publishSaved = writeJsonFile($publishPath, $base);
+    }
+    if ($hasDraft) {
+        $draftSaved = writeJsonFile($draftPath, $draftContent);
+    }
 
     // Changes to page metadata
     // invalidate all structural caches immediately.

@@ -288,8 +288,8 @@ if (str_starts_with($path, '/dashboard/login')) {
     // Save to cache if enabled (only for public users)
     // Skip ?page= on pages without paginated page list
     $validResultPage = $resultPage === 1 || pageRenderFlags()['page'] === $resultPage;
-    // Error pages like 404 are not cached
-    if ($cacheEnabled && $cacheKey && !isLoggedIn() && http_response_code() === 200 && $validResultPage) {
+    // Error pages like 404 and pages with failed extension hooks are not cached
+    if ($cacheEnabled && $cacheKey && !isLoggedIn() && http_response_code() === 200 && $validResultPage && !ExtensionLoader::hasFailedHooks()) {
         file_put_contents(getPageCacheFile($cacheKey, $resultPage), $htmlOutput);
     }
     // Output the page

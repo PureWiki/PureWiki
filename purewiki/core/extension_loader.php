@@ -21,6 +21,12 @@ class ExtensionLoader {
     /** Registered hooks keyed by name, then priority. */
     private static array $hooks = [];
 
+    /** ID of extension that is booting. */
+    private static string $bootingId = '';
+
+    /** Hooks that failed in this request, keyed by extension ID and hook name. */
+    private static array $failedHooks = [];
+
     /** IDs of booted extensions. */
     private static array $loadedExtensions = [];
 
@@ -75,12 +81,13 @@ class ExtensionLoader {
      * @param int      $priority Execution order, lower numbers run earlier (default 10).
      */
     public static function addHook(string $hook, callable $callback, int $priority = 10): void {
-        self::$hooks[$hook][$priority][] = $callback;
+        self::$hooks[$hook][$priority][] = ['callback' => $callback, 'extension' => self::$bootingId];
     }
 
     /**
      * Applies a filter hook, passing $value through every registered callback in priority order.
      * Each callback receives ($value, $context) and must return the modified value.
+     * If a callback fails, its change is skipped. API.* and page_settings.save hooks still throw.
      *
      * @param string $hook    Hook name.
      * @param mixed  $value   The value to filter.
@@ -94,8 +101,18 @@ class ExtensionLoader {
         ksort($priorityBuckets);
 
         foreach ($priorityBuckets as $callbacks) {
-            foreach ($callbacks as $cb) {
-                $value = $cb($value, $context);
+            foreach ($callbacks as $entry) {
+                $bufferLevel = ob_get_level();
+                try {
+                    $result = $entry['callback']($value, $context);
+                    // Catches missing return
+                    if ($value !== null && gettype($result) !== gettype($value)) {
+                        throw new UnexpectedValueException('Hook must return ' . gettype($value) . ', got ' . gettype($result) . '.');
+                    }
+                    $value = $result;
+                } catch (\Throwable $e) {
+                    self::handleHookError($hook, $entry['extension'], $e, $bufferLevel);
+                }
             }
         }
 
@@ -116,10 +133,39 @@ class ExtensionLoader {
         ksort($priorityBuckets);
 
         foreach ($priorityBuckets as $callbacks) {
-            foreach ($callbacks as $cb) {
-                $cb($context);
+            foreach ($callbacks as $entry) {
+                $bufferLevel = ob_get_level();
+                ob_start();
+                try {
+                    $entry['callback']($context);
+                    while (ob_get_level() > $bufferLevel) ob_end_flush();
+                } catch (\Throwable $e) {
+                    self::handleHookError($hook, $entry['extension'], $e, $bufferLevel);
+                }
             }
         }
+    }
+
+    /** Returns true if a hook failed in this request. */
+    public static function hasFailedHooks(): bool {
+        return self::$failedHooks !== [];
+    }
+
+    /** Logs a failed hook and closes output buffers. */
+    private static function handleHookError(string $hook, string $id, \Throwable $e, int $bufferLevel): void {
+        while (ob_get_level() > $bufferLevel) ob_end_clean();
+
+        if (!isset(self::$failedHooks[$id][$hook])) {
+            self::$failedHooks[$id][$hook] = true;
+            error_log("ExtensionLoader: Hook '{$hook}' of '{$id}' failed: " . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+            pw_debug("Hook '{$hook}' of '{$id}' failed", [
+                'message' => $e->getMessage(),
+                'file'    => $e->getFile(),
+                'line'    => $e->getLine(),
+            ], 'ERROR', 'ext-loader');
+        }
+
+        if (str_starts_with($hook, 'api.') || $hook === 'page_settings.save') throw $e;
     }
 
     /**
@@ -220,17 +266,23 @@ class ExtensionLoader {
             return;
         }
 
+        $hooksBefore = self::$hooks;
+        self::$bootingId = $id;
         try {
             require_once $entryFile;
             self::$loadedExtensions[] = $id;
             pw_debug("Extension '{$id}' loaded", ['version' => $meta['version'] ?? '?'], 'DEBUG', 'ext-loader');
         } catch (\Throwable $e) {
+            // Remove hooks that were registered before the error
+            self::$hooks = $hooksBefore;
             error_log("ExtensionLoader: Failed to load '{$id}': " . $e->getMessage());
             pw_debug("Failed to load '{$id}'", [
                 'message' => $e->getMessage(),
                 'file'    => $e->getFile(),
                 'line'    => $e->getLine(),
             ], 'ERROR', 'ext-loader');
+        } finally {
+            self::$bootingId = '';
         }
     }
 }
