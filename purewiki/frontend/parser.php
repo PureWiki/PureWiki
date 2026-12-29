@@ -311,12 +311,7 @@ function parseBlocksToHtml(array $blocks, string $contextPath = '/', ?array $mai
             $block = ExtensionLoader::applyFilter('parser.block', $block, ['contextPath' => $contextPath]);
         }
 
-        if (isset($block['_rendered'])) {
-            $parts[] = $block['_rendered'];
-            continue;
-        }
-
-        $type = $block['type'] ?? '';
+        $type = isset($block['_rendered']) ? '_rendered' : ($block['type'] ?? '');
         $data = $block['data'] ?? [];
         $cssClass  = trim($block['tunes']['cssClassTune']['cssClass'] ?? '');
         $alignment = trim($block['tunes']['textAlignTune']['alignment'] ?? '');
@@ -333,6 +328,11 @@ function parseBlocksToHtml(array $blocks, string $contextPath = '/', ?array $mai
         $partsBefore = count($parts);
 
         switch ($type) {
+            // HTML from extension
+            case '_rendered':
+                $parts[] = $block['_rendered'] ?? '';
+                break;
+
             case 'paragraph':
                 $text = prefixInternalLinks(sanitizeInlineHtml($data['text'] ?? ''));
                 $parts[] = '<p>' . $text . '</p>';
@@ -795,6 +795,9 @@ function parseBlocksToHtml(array $blocks, string $contextPath = '/', ?array $mai
                     $attrs .= ' style="text-align:' . $alignment . '"';
                 }
                 $parts[$lastIndex] = '<div' . $attrs . '>' . $parts[$lastIndex] . '</div>';
+            }
+            if (class_exists('ExtensionLoader')) {
+                $parts[$lastIndex] = ExtensionLoader::applyFilter('renderer.block_html', $parts[$lastIndex], ['block' => $block, 'contextPath' => $contextPath]);
             }
         }
     }
