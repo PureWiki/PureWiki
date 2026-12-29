@@ -280,6 +280,8 @@ function initEditorJS(blocksData) {
             const cls = typeof cfg.class === 'string' ? window[cfg.class] : cfg.class;
             if (cls) extTools[key] = { ...cfg, class: cls };
         }
+
+        Object.assign(window.PW_EDITOR_TOOLS, extTools);
         const extTunes = Array.isArray(window.PW_EXT_EDITOR_TUNES) ? window.PW_EXT_EDITOR_TUNES : [];
 
         currentEditorJsInstance = new EditorJS({
@@ -289,7 +291,6 @@ function initEditorJS(blocksData) {
             i18n: window.PW_EDITOR_I18N_CONFIG,
             tools: {
                 ...window.PW_EDITOR_TOOLS,
-                ...extTools,
                 accordion: currentGlobalConfig.editor_show_accordion !== false ? AccordionTool : { class: AccordionTool, toolbox: false },
                 grid: currentGlobalConfig.editor_show_grid !== false ? GridTool : { class: GridTool, toolbox: false },
                 paragraph: { class: Paragraph, inlineToolbar: [...commonInlineToolbar, 'textAlignInline'], sanitize: textSanitizer, tunes: ['textAlignTune', 'cssClassTune', 'duplicateBlockTune', 'hiddenBlockTune'] },
