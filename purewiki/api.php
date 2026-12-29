@@ -217,8 +217,10 @@ $adminActions  = [
     'get_debug_log', 'clear_debug_log', 'list_comments', 'list_all_comments', 'moderate_comment',
 ];
 
-$adminActions = ExtensionLoader::applyFilter('api.admin_actions', $adminActions);
-$publicActions = ExtensionLoader::applyFilter('api.public_actions', $publicActions);
+// Extensions can only add new admin actions
+$coreAdminActions = $adminActions;
+$adminActions = array_merge($coreAdminActions, ExtensionLoader::applyFilter('api.admin_actions', $adminActions));
+$publicActions = array_diff(ExtensionLoader::applyFilter('api.public_actions', $publicActions), $coreAdminActions);
 
 // Check if user is allowed to access the action
 // NOTE: Admin also have editor rights, editor also have reader rights and so on...

@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Fixed extensions being able to open admin actions to editors or visitors by mistake.
+
 ### Added
 
 - Blocks from extensions can now be used inside of grid, accordion and container blocks.
