@@ -114,9 +114,10 @@ function saveMailConfig(array $data): bool {
  * @param string $to Email address of the recipient
  * @param string $subject Subject of the email
  * @param string $body Body of the email (HTML supported)
+ * @param string $replyTo Optional address for replies
  * @return bool|string True on success, error message on failure
  */
-function sendMail(string $to, string $subject, string $body): bool|string {
+function sendMail(string $to, string $subject, string $body, string $replyTo = ''): bool|string {
     $config = getMailConfig();
 
     if (empty($config['mail_enable'])) {
@@ -175,6 +176,7 @@ function sendMail(string $to, string $subject, string $body): bool|string {
         // Recipients
         $mail->setFrom($config['mail_from_address'], $config['mail_from_name']);
         $mail->addAddress($to);
+        if ($replyTo !== '') $mail->addReplyTo($replyTo);
 
         // Content
         $mail->isHTML(true);
