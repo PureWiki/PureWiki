@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Technical errors of the API now show a general message, details are written to the PHP error log.
+- Updated PHPMailer from 7.5.0 to 7.5.3
 
 ### Fixed
 
