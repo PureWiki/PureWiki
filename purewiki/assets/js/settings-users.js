@@ -140,8 +140,6 @@ async function deleteUserEntry(username) {
     if (result) {
         notify(__('settings.user_deleted'), 'success');
         loadUsers();
-    } else {
-        notify(__('settings.error_delete_user'), 'error');
     }
 }
 

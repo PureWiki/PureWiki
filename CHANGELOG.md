@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed a faulty extension being able to break all pages and the dashboard.
+- Fixed the last admin being deletable while other users still exist.
 - Fixed hidden blocks from extensions still showing up on the page.
 - Fixed CSS class and text alignment not being applied to blocks from extensions.
 

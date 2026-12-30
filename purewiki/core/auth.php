@@ -228,7 +228,7 @@ function createUser(string $username, string $password, string $role = 'admin', 
     return true;
 }
 
-/** Deletes a user by username (prevents deleting last user). */
+/** Deletes a user by username (prevents deleting last user and last admin). */
 function deleteUser(string $username): bool|string {
     $users = readUsers();
 
@@ -243,6 +243,11 @@ function deleteUser(string $username): bool|string {
     }
 
     unset($users[$username]);
+
+    // Have at least one admin
+    if (!in_array('admin', array_column($users, 'role'), true)) {
+        return function_exists('__') ? __('auth.error_last_admin') : 'The last admin cannot be deleted.';
+    }
 
     writeUsers($users);
     return true;
