@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Extensions can now change the HTML of single blocks with the `renderer.block_html` hook.
 - Extensions that need a newer PureWiki version can no longer be enabled.
 
+### Changed
+
+- Technical errors of the API now show a general message, details are written to the PHP error log.
+
 ### Fixed
 
 - Fixed a faulty extension being able to break all pages and the dashboard.

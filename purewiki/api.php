@@ -32,9 +32,16 @@ set_exception_handler(function($exception) {
         ], 'ERROR', 'api');
     }
 
+    // Technical errors can contain server paths
+    $message = $exception->getMessage();
+    if (!$exception instanceof PureWikiException) {
+        error_log('PureWiki: API error: ' . $message . ' in ' . $exception->getFile() . ':' . $exception->getLine());
+        $message = 'An unexpected error occurred.';
+    }
+
     $response = [
         'success' => false,
-        'message' => $exception->getMessage(),
+        'message' => $message,
     ];
 
     // Pass exception code if it's a specific API error (usually not 0)
